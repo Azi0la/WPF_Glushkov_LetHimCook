@@ -91,6 +91,7 @@ namespace LetHimCook.Pages
         private void RecipeList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             NavigationService.Navigate(new RecipePage(RecipeList.SelectedItem as Recipes));
+            
         }
 
         private void TagBox_Click(object sender, RoutedEventArgs e)

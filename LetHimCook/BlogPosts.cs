@@ -16,10 +16,9 @@ namespace LetHimCook
     {
         public BlogPosts()
         {
-            this.Comments = new HashSet<Comments>();
-            this.Likes = new HashSet<Likes>();
             this.RecipeTags = new HashSet<RecipeTags>();
             this.Reports = new HashSet<Reports>();
+            this.Comments = new HashSet<Comments>();
         }
     
         public int ID { get; set; }
@@ -34,10 +33,9 @@ namespace LetHimCook
         public Nullable<System.DateTime> UpdatedAt { get; set; }
     
         public virtual Recipes Recipes { get; set; }
-        public virtual Users Users { get; set; }
-        public virtual ICollection<Comments> Comments { get; set; }
-        public virtual ICollection<Likes> Likes { get; set; }
         public virtual ICollection<RecipeTags> RecipeTags { get; set; }
         public virtual ICollection<Reports> Reports { get; set; }
+        public virtual ICollection<Comments> Comments { get; set; }
+        public virtual Users Users { get; set; }
     }
 }

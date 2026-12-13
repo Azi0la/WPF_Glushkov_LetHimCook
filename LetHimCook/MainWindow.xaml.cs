@@ -45,7 +45,7 @@ namespace LetHimCook
                 SetImage(HomeImage, "home.png");
                 SetImage(EditImage, "edit.png");
                 SetImage(AccImage, "account.png");
-                //SetImage(ModImage, "admin.png");
+                SetImage(ModImage, "admin.png");
                 SetImage(ThemeImage, "settings-sliders.png");
             }
             else { 
@@ -53,7 +53,7 @@ namespace LetHimCook
                 SetImage(HomeImage, "Dark-home.png");
                 SetImage(EditImage, "Dark-edit.png");
                 SetImage(AccImage, "Dark-user.png");
-                //SetImage(ModImage, "Dark-admin.png");
+                SetImage(ModImage, "Dark-admin.png");
                 SetImage(ThemeImage, "Dark-settings-sliders.png");  // именно sliders (с s)
             }
 
@@ -93,7 +93,7 @@ namespace LetHimCook
                                     MessageBox.Show("Войдите в аккаунт для возможности выкладывать рецепты");
                                     MainFrame.Navigate(new Pages.AuthPage());
                                 }
-                                else MainFrame.Navigate(new Pages.CreatePage());
+                                else MainFrame.Navigate(new Pages.CreatorChoicePage());
                                 break;
                             case "3":
                                 if(Core.user == null) MainFrame.Navigate(new Pages.AuthPage());

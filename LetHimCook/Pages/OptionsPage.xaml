@@ -6,9 +6,30 @@
       xmlns:local="clr-namespace:LetHimCook.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="OptionsPage">
+      Title="OptionsPage"
+      Background="{DynamicResource WindowBackgroundBrush}">
 
     <Grid>
-        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="2.3*"/>
+            <ColumnDefinition Width="2.3*"/>
+            <ColumnDefinition Width="2.3*"/>
+        </Grid.ColumnDefinitions>
+            <Button x:Name="ChangePassBTN" Content="Смена пароля"  Click="ChangePassBTN_Click"  Grid.Column="1"/>
+        <Button x:Name="BackBTN" Content="Назад"  Click="BackBTN_Click" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+
+        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+            <Image Source="{Binding IsPicEnabled}" Width="100" Height="100" 
+           Margin="10" Grid.Column="0"
+           x:Name="AvatarIm"/>
+            <Button x:Name="ChangeAvatarBTN" Content="Смена аватара" Click="ChangeAvatarBTN_Click"/>
+        </StackPanel>
+        <StackPanel Grid.Column="3" VerticalAlignment="Center" Margin="10">
+            <Label Content="Био:" FontSize="25"/>
+            <TextBox Text="{Binding Bio}" Margin="0,5,0,0" FontSize="20" TextWrapping="Wrap" x:Name="BioTB"/>
+            <Button x:Name="RedactBioBTN" Content="Сохранить" Click="RedactBioBTN_Click"/>
+        </StackPanel>
     </Grid>
+
 </Page>

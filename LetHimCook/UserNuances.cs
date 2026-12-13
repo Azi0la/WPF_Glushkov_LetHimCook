@@ -14,8 +14,8 @@ namespace LetHimCook
             {
                 string gg = Environment.CurrentDirectory.ToString();
                 if (AvatarUrl == null || string.IsNullOrEmpty(AvatarUrl))
-                    return $"{gg}/RecipesImages/empty.jpg";
-                else return ($"{gg}\\RecipesImages\\{AvatarUrl}");
+                    return $"{gg}/UserImages/empty.jpg";
+                else return ($"{gg}\\UserImages\\{AvatarUrl}");
             }
         }
     }

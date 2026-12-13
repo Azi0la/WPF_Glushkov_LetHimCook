@@ -12,19 +12,19 @@
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="3*"/>
-            <ColumnDefinition Width="1.5*"/>
+            <ColumnDefinition Width="6.5*"/>
         </Grid.ColumnDefinitions>
         
         <Grid Grid.Column="1">
             <Grid.RowDefinitions>
                 <RowDefinition Height="*"/>
-                <RowDefinition Height="1.5*"/>
+                <RowDefinition Height="1.25*"/>
             </Grid.RowDefinitions>
 
             <Grid Grid.Row="0" Margin="10">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="1.5*"/>
                     <ColumnDefinition Width="1.5*"/>
                 </Grid.ColumnDefinitions>
 
@@ -41,23 +41,59 @@
                         <TextBlock x:Name="CountTB" FontSize="15" Margin="5,0,0,0"/>
                     </StackPanel>
                 </StackPanel>
+                    <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                        <Button x:Name="ReadBTN" Content="Читать"  Click="ReadBTN_Click" />
+                        <Button x:Name="FavoriteBTN" Click="FavoriteBTN_Click" Content="В Избранное"/>
+                        <Button x:Name="ReviewBTN" Content="Написать Отзыв" Click="ReviewBTN_Click"/>
+                        <Button x:Name="BackBTN" Content="Назад" Click="BackBTN_Click" />
+                    </StackPanel>
+
+
             </Grid>
 
-            <StackPanel Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Bottom">
-                <Button x:Name="ReadBTN" Content="Читать"  Click="ReadBTN_Click"/>
-                <Button x:Name="ReviewBTN" Content="Написать отзыв" Click="ReviewBTN_Click"/>
-                <Button x:Name="BackBTN" Content="Назад" Click="BackBTN_Click" />
-            </StackPanel>
-            <StackPanel Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Right">
-                <Button x:Name="RecipeDelBTN" Content="Удалить рецепт" Click="RecipeDelBTN_Click" Visibility="Collapsed"/>
-                <Button x:Name="AuthDelBTN" Content="Забанить автора" Click="AuthDelBTN_Click" Visibility="Collapsed"/>
-                <Button x:Name="ExportWordBTN" Content="Экспорт в Word" Click="ExportWordBTN_Click"  Margin="0,5,0,0"/>
-                <Button x:Name="RecipeComplBTN" Content="Жалоба на рецепт" Click="RecipeComplBTN_Click" Visibility="Visible"/>
-                <Button x:Name="AuthComplBTN" Content="Жалоба на автора" Click="AuthComplBTN_Click" Visibility="Visible"/>
-            </StackPanel>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="3*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+                    <Button x:Name="RecipeDelBTN" Content="Удалить рецепт" Click="RecipeDelBTN_Click" Visibility="Collapsed"/>
+                    <Button x:Name="AuthDelBTN" Content="Забанить автора" Click="AuthDelBTN_Click" Visibility="Collapsed"/>
+                    <Button x:Name="ExportWordBTN" Content="Экспорт в Word" Click="ExportWordBTN_Click"  />
+                    <Button x:Name="RecipeComplBTN" Content="Жалоба на рецепт" Click="RecipeComplBTN_Click" Visibility="Visible"/>
+                    <Button x:Name="AuthComplBTN" Content="Жалоба на автора" Click="AuthComplBTN_Click" Visibility="Visible"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                    <Label Content="Отзывы" HorizontalAlignment="Center" FontSize="20" Grid.Row="0"></Label>
+                    <ListBox x:Name="ReviewList" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Grid.Row="1" d:ItemsSource="{d:SampleData ItemCount=5}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Users.Name}"/>
+                                        <TextBlock Text="{Binding Text}" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                         <Button x:Name="CommentComplBTN" Width="25" Height="25" Background="Transparent" Click="CommentComplBTN_Click" >
+                                        <Image x:Name="RepImage" Source="/res/RepFlag.png"/>
+                                    </Button>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel HorizontalAlignment="Stretch" Orientation="Vertical">
+                                </WrapPanel>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                    </ListBox>
+                </StackPanel>
+            </Grid>
+            
         </Grid>
 
-        <Grid Grid.Column="2">
+        <!--<Grid Grid.Column="2">
             <Grid.RowDefinitions>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="8*"/>
@@ -83,6 +119,6 @@
                     </ItemsPanelTemplate>
                 </ListBox.ItemsPanel>
             </ListBox>
-        </Grid>
+        </Grid>-->
     </Grid>
 </Page>

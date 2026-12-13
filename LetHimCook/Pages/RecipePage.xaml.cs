@@ -33,6 +33,9 @@ namespace LetHimCook.Pages
             InitializeComponent();
             recipe = _recipe;
             DataContext = recipe;
+            recipe.ViewsCount++;
+            Core.Context.SaveChanges();
+            
 
             if(Core.user != null && Core.user.RoleID == 2)
             {
@@ -245,6 +248,11 @@ namespace LetHimCook.Pages
                 MessageBox.Show($"Ошибка при экспорте в Word:\n{ex.Message}",
                                 "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+        private void FavoriteBTN_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

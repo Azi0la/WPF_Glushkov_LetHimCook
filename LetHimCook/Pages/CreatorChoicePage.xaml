@@ -1,0 +1,26 @@
+﻿<Page x:Class="LetHimCook.Pages.CreatorChoicePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:LetHimCook.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="CreatorChoicePage"
+      Background="{DynamicResource WindowBackgroundBrush}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="6.5*"/>
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="1">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Label Content="Что вы хотите создать на этот раз?" FontSize="26"/>
+                <Button Content="Рецепт" x:Name="RecipeBTN" FontSize="20" Click="RecipeBTN_Click"/>
+                <Button Content="Пост" x:Name="PostBTN" FontSize="20" Click="PostBTN_Click"/>
+                <Button Content="Коллекция" x:Name="CollectionBTN" FontSize="20" Click="CollectionBTN_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

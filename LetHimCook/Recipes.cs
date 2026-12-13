@@ -18,12 +18,11 @@ namespace LetHimCook
         {
             this.BlogPosts = new HashSet<BlogPosts>();
             this.CollectionRecipe = new HashSet<CollectionRecipe>();
-            this.Comments = new HashSet<Comments>();
             this.Favorites = new HashSet<Favorites>();
             this.IngRec = new HashSet<IngRec>();
-            this.Likes = new HashSet<Likes>();
             this.RecipeTags = new HashSet<RecipeTags>();
             this.Reports = new HashSet<Reports>();
+            this.Comments = new HashSet<Comments>();
         }
     
         public int ID { get; set; }
@@ -42,13 +41,12 @@ namespace LetHimCook
     
         public virtual ICollection<BlogPosts> BlogPosts { get; set; }
         public virtual ICollection<CollectionRecipe> CollectionRecipe { get; set; }
-        public virtual ICollection<Comments> Comments { get; set; }
         public virtual Difficulties Difficulties { get; set; }
         public virtual ICollection<Favorites> Favorites { get; set; }
         public virtual ICollection<IngRec> IngRec { get; set; }
-        public virtual ICollection<Likes> Likes { get; set; }
-        public virtual Users Users { get; set; }
         public virtual ICollection<RecipeTags> RecipeTags { get; set; }
         public virtual ICollection<Reports> Reports { get; set; }
+        public virtual ICollection<Comments> Comments { get; set; }
+        public virtual Users Users { get; set; }
     }
 }

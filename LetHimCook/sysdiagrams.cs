@@ -12,20 +12,12 @@ namespace LetHimCook
     using System;
     using System.Collections.Generic;
     
-    public partial class Likes
+    public partial class sysdiagrams
     {
-        public int ID { get; set; }
-        public int UserID { get; set; }
-        public Nullable<int> RecipeID { get; set; }
-        public Nullable<int> PostID { get; set; }
-        public Nullable<int> CommentID { get; set; }
-        public Nullable<int> CollectionID { get; set; }
-        public System.DateTime CreatedAt { get; set; }
-    
-        public virtual BlogPosts BlogPosts { get; set; }
-        public virtual Collections Collections { get; set; }
-        public virtual Comments Comments { get; set; }
-        public virtual Recipes Recipes { get; set; }
-        public virtual Users Users { get; set; }
+        public string name { get; set; }
+        public int principal_id { get; set; }
+        public int diagram_id { get; set; }
+        public Nullable<int> version { get; set; }
+        public byte[] definition { get; set; }
     }
 }

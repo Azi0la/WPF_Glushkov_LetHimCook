@@ -28,13 +28,11 @@ namespace LetHimCook
         public DbSet<BlogPosts> BlogPosts { get; set; }
         public DbSet<CollectionRecipe> CollectionRecipe { get; set; }
         public DbSet<Collections> Collections { get; set; }
-        public DbSet<Comments> Comments { get; set; }
         public DbSet<Difficulties> Difficulties { get; set; }
         public DbSet<Favorites> Favorites { get; set; }
         public DbSet<Follows> Follows { get; set; }
         public DbSet<IngRec> IngRec { get; set; }
         public DbSet<Ingridients> Ingridients { get; set; }
-        public DbSet<Likes> Likes { get; set; }
         public DbSet<Recipes> Recipes { get; set; }
         public DbSet<RecipeTags> RecipeTags { get; set; }
         public DbSet<Reports> Reports { get; set; }
@@ -42,6 +40,8 @@ namespace LetHimCook
         public DbSet<Status> Status { get; set; }
         public DbSet<Tags> Tags { get; set; }
         public DbSet<Types> Types { get; set; }
+        public DbSet<Comments> Comments { get; set; }
+        public DbSet<sysdiagrams> sysdiagrams { get; set; }
         public DbSet<Users> Users { get; set; }
     }
 }

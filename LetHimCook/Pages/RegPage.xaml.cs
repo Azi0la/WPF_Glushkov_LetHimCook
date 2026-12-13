@@ -87,7 +87,8 @@ namespace LetHimCook.Pages
                     AvatarUrl = "monke.jpg",
                     Bio = "",
                     RoleID = 1,
-                    CreatedAt = DateTime.Now
+                    CreatedAt = DateTime.Now,
+                    IsBanned = false
                 };
                 Core.Context.Users.Add(Core.user);
                 Core.Context.SaveChanges();

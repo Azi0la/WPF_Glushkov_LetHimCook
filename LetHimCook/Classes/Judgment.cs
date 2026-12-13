@@ -20,15 +20,6 @@ namespace LetHimCook
             }
 
 
-            var likes = Core.Context.Likes
-        .Where(l => l.RecipeID == recipe.ID)
-        .ToList();
-            foreach (var lik in likes)
-            {
-                Core.Context.Likes.Remove(lik);
-            }
-
-
             var favorites = Core.Context.Favorites
                 .Where(f => f.RecipeID == recipe.ID)
                 .ToList();

@@ -12,8 +12,7 @@
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="4.5*"/>
-            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="6.5*"/>
         </Grid.ColumnDefinitions>
 
         <Grid Grid.Column="1">
@@ -26,6 +25,7 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="2.5*"/>
+                    <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <Image Source="{Binding IsPicEnabled}" Width="100" Height="100" 
             Margin="10" Grid.Column="0"
@@ -33,64 +33,68 @@
                        x:Name="AvatarIm"/>
                 <StackPanel VerticalAlignment="Top" Grid.Column="1">
                     <TextBlock Text="{Binding Name, StringFormat=Имя: {0}}" Margin="0,20,0,0" FontSize="20"/>
-                    <TextBlock Text="{Binding Email, StringFormat=Почта: {0}}" Margin="0,5,0,0" FontSize="20"/>
                     <TextBlock Text="{Binding Roles.Name, StringFormat=Роль: {0}}" Margin="0,5,0,0" FontSize="20"/>
-                    <TextBlock Text="{Binding Bio, StringFormat=Био: {0}}" Margin="0,5,0,0" FontSize="20"/>
+                    <TextBlock Text="{Binding Bio, StringFormat=Био: {0}}" Margin="0,5,0,0" FontSize="20" TextWrapping="Wrap"/>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Right" Grid.Column="2">
+                    <Button x:Name="OptionsBTN" Content="Настройки" Width="125" Margin="10" Click="OptionsBTN_Click"/>
+                    <Button x:Name="LeaveBTN" Content="Выйти из акка" Click="LeaveBTN_Click" Width="125"/>
+                    <Button x:Name="DelBTN" Content="Удалить" Click="DelBTN_Click" Margin="10" IsEnabled="False" Width="125"/>
                 </StackPanel>
             </Grid>
-            <StackPanel Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Bottom">
-                <Button x:Name="ChangePassBTN" Content="Смена пароля"  Click="ChangePassBTN_Click"/>
-                <Button x:Name="ChangeAvatarBTN" Content="Смена аватара" Click="ChangeAvatarBTN_Click"/>
-                <Button x:Name="RedactBioBTN" Content="Смена Био" Click="RedactBioBTN_Click"/>
-            </StackPanel>
-            <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Right" Grid.Row="1">
-                <Button x:Name="LeaveBTN" Content="Выйти из аккаунта" Click="LeaveBTN_Click"/>
-                <Button x:Name="DelBTN" Content="Удалить" Click="DelBTN_Click" Margin="10" IsEnabled="False"/>
-            </StackPanel>
-            
-        </Grid>
-        <Grid Grid.Column="2">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="8*"/>
-            </Grid.RowDefinitions>
 
-            <Label Content="Ваши рецепты" HorizontalAlignment="Center" FontSize="20" Grid.Row="0"></Label>
-            <ListBox x:Name="HistoryList" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Grid.Row="1" d:ItemsSource="{d:SampleData ItemCount=5}"
+
+
+            <Grid Grid.Column="1" Grid.Row="1">
+                <TabControl>
+                    <TabItem Header="Рецепты">
+                       
+                    <ListBox x:Name="HistoryList" ScrollViewer.HorizontalScrollBarVisibility="Disabled" d:ItemsSource="{d:SampleData ItemCount=5}"
                      SelectionChanged="HistoryList_SelectionChanged">
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <StackPanel>
-                            <Image Source="{Binding MainImage}" 
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <Image Source="{Binding MainImage}" 
                                Height="90" 
                                Stretch="UniformToFill"
                                Margin="0,0,0,6"/>
 
 
-                            <TextBlock Text="{Binding Title}" 
+                                <TextBlock Text="{Binding Title}" 
                                    FontWeight="SemiBold"
                                    TextWrapping="Wrap"
                                    MaxHeight="40"
                                    TextTrimming="CharacterEllipsis"/>
-                            
-                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                <TextBlock Text="{Binding Rating, StringFormat= Оценка: {0}}" 
+
+                                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                    <TextBlock Text="{Binding Rating, StringFormat= Оценка: {0}}" 
                                        FontSize="12"/>
-                                <TextBlock Text="{Binding CookingTime, StringFormat= Время: {0}}" 
+                                    <TextBlock Text="{Binding ViewsCount, StringFormat= Просмотры: {0}}" 
+                                        FontSize="12"/>
+                                    <TextBlock Text="{Binding CookingTime, StringFormat= Время: {0}}" 
                                        FontSize="12"
                                        Foreground="Gray"
                                        Margin="6,0,0,0"/>
+                                </StackPanel>
                             </StackPanel>
-                        </StackPanel>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-                <ListBox.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <WrapPanel HorizontalAlignment="Stretch" Orientation="Vertical">
-                        </WrapPanel>
-                    </ItemsPanelTemplate>
-                </ListBox.ItemsPanel>
-            </ListBox>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel HorizontalAlignment="Stretch" Orientation="Vertical">
+                            </WrapPanel>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                </ListBox>
+                </TabItem>
+                    <TabItem Header="Посты">
+
+                    </TabItem>
+                    <TabItem Header="Коллекции">
+
+                    </TabItem>
+                </TabControl>
+            </Grid>
         </Grid>
     </Grid>
 </Page>

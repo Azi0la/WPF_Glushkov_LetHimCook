@@ -36,35 +36,6 @@ namespace LetHimCook.Pages
             HistoryList.ItemsSource = user.Recipes?.OrderByDescending(r => r.CreatedAt).ToList();
         }
 
-        private void ChangePassBTN_Click(object sender, RoutedEventArgs e)
-        {
-            NavigationService.Navigate(new PassChangePage());
-        }
-
-        private void ChangeAvatarBTN_Click(object sender, RoutedEventArgs e)
-        {
-            var dlg = new Microsoft.Win32.OpenFileDialog { Filter = "Изображения|*.png;*.jpg;*.jpeg" };
-            if (dlg.ShowDialog() == true)
-            {
-                string fileName = System.IO.Path.GetFileName(dlg.FileName);
-                string targetDir = System.IO.Path.Combine(Environment.CurrentDirectory, "RecipesImages");
-                string targetPath = System.IO.Path.Combine(targetDir, fileName);
-
-                Directory.CreateDirectory(targetDir);
-                File.Copy(dlg.FileName, targetPath, true);
-
-
-                AvatarIm.Source = new BitmapImage(new Uri(targetPath));
-                user.AvatarUrl = fileName;
-                Core.Context.SaveChanges();
-            }
-        }
-
-        private void RedactBioBTN_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         private void DelBTN_Click(object sender, RoutedEventArgs e)
         {
             if (HistoryList.SelectedItem is Recipes selectedRecipe)
@@ -112,6 +83,11 @@ namespace LetHimCook.Pages
             }
 
             NavigationService.Navigate(new MainPage());
+        }
+
+        private void OptionsBTN_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new OptionsPage(Core.user));
         }
     }
 }

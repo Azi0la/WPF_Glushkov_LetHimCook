@@ -17,7 +17,6 @@ namespace LetHimCook
         public Comments()
         {
             this.Comments1 = new HashSet<Comments>();
-            this.Likes = new HashSet<Likes>();
             this.Reports = new HashSet<Reports>();
         }
     
@@ -28,6 +27,7 @@ namespace LetHimCook
         public Nullable<int> CollectionID { get; set; }
         public Nullable<int> ParentID { get; set; }
         public string Text { get; set; }
+        public int Rating { get; set; }
         public System.DateTime CreatedAt { get; set; }
         public Nullable<bool> IsDeleted { get; set; }
     
@@ -36,8 +36,7 @@ namespace LetHimCook
         public virtual ICollection<Comments> Comments1 { get; set; }
         public virtual Comments Comments2 { get; set; }
         public virtual Recipes Recipes { get; set; }
-        public virtual Users Users { get; set; }
-        public virtual ICollection<Likes> Likes { get; set; }
         public virtual ICollection<Reports> Reports { get; set; }
+        public virtual Users Users { get; set; }
     }
 }

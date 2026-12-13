@@ -109,8 +109,8 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>lhc.edmx</DependentUpon>
     </Compile>
-    <Compile Include="Likes.cs">
-      <DependentUpon>lhc.tt</DependentUpon>
+    <Compile Include="Pages\CreatorChoicePage.xaml.cs">
+      <DependentUpon>CreatorChoicePage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\InstructionPage.xaml.cs">
       <DependentUpon>InstructionPage.xaml</DependentUpon>
@@ -147,6 +147,9 @@
     <Compile Include="Status.cs">
       <DependentUpon>lhc.tt</DependentUpon>
     </Compile>
+    <Compile Include="sysdiagrams.cs">
+      <DependentUpon>lhc.tt</DependentUpon>
+    </Compile>
     <Compile Include="Tags.cs">
       <DependentUpon>lhc.tt</DependentUpon>
     </Compile>
@@ -157,6 +160,10 @@
     <Compile Include="Users.cs">
       <DependentUpon>lhc.tt</DependentUpon>
     </Compile>
+    <Page Include="Pages\CreatorChoicePage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Pages\InstructionPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
