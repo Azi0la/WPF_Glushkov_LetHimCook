@@ -12,8 +12,8 @@
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="3*"/>
-            <ColumnDefinition Width="1.5*"/>
+            <ColumnDefinition Width="4.5*"/>
+            <ColumnDefinition Width="2*"/>
         </Grid.ColumnDefinitions>
 
         <Grid Grid.Column="1">
@@ -27,9 +27,10 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="2.5*"/>
                 </Grid.ColumnDefinitions>
-                <Image Source="{Binding AvatarUrl}" Width="100" Height="100" 
+                <Image Source="{Binding IsPicEnabled}" Width="100" Height="100" 
             Margin="10" Grid.Column="0"
-            HorizontalAlignment="Left"/>
+            HorizontalAlignment="Left"
+                       x:Name="AvatarIm"/>
                 <StackPanel VerticalAlignment="Top" Grid.Column="1">
                     <TextBlock Text="{Binding Name, StringFormat=Имя: {0}}" Margin="0,20,0,0" FontSize="20"/>
                     <TextBlock Text="{Binding Email, StringFormat=Почта: {0}}" Margin="0,5,0,0" FontSize="20"/>

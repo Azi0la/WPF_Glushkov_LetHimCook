@@ -24,6 +24,12 @@ namespace LetHimCook.Pages
         private static readonly Regex PassRegex = new Regex(
         @"^(?=.*[0-9])(?=.*[!@#$%^&*])(?=.*[a-z])(?=.*[A-Z])[0-9a-zA-Z!@#$%^*]{8,}$",
         RegexOptions.Compiled);
+        private static readonly Regex LoginRegex = new Regex(
+        @"^(?=.*[^0-9]).+$",
+        RegexOptions.Compiled);
+        private static readonly Regex EmailRegex = new Regex(
+        @"^[^@\s]+@[^@\s]+$",
+        RegexOptions.Compiled);
         private List<Users> users = Core.Context.Users.ToList();
 
 
@@ -53,6 +59,17 @@ namespace LetHimCook.Pages
             if (Pass != PassDub) 
             {
                 MessageBox.Show("Пароли не совпадают!");
+                return;
+            }
+            if (!LoginRegex.IsMatch(Name))
+            {
+                MessageBox.Show("Логин не может состоять только из цифр!");
+                return;
+            }
+
+            if (!EmailRegex.IsMatch(Email))
+            {
+                MessageBox.Show("Введите корректный email (должен содержать @)!");
                 return;
             }
             if (PassRegex.IsMatch(PassTB.Password))

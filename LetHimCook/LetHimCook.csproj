@@ -93,7 +93,7 @@
     <Compile Include="Ingridients.cs">
       <DependentUpon>lhc.tt</DependentUpon>
     </Compile>
-    <Compile Include="Judgment.cs" />
+    <Compile Include="Classes\Judgment.cs" />
     <Compile Include="lhc.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -118,6 +118,9 @@
     <Compile Include="Pages\ModerationPage.xaml.cs">
       <DependentUpon>ModerationPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\OptionsPage.xaml.cs">
+      <DependentUpon>OptionsPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\PassChangePage.xaml.cs">
       <DependentUpon>PassChangePage.xaml</DependentUpon>
     </Compile>
@@ -127,7 +130,8 @@
     <Compile Include="Pages\RegPage.xaml.cs">
       <DependentUpon>RegPage.xaml</DependentUpon>
     </Compile>
-    <Compile Include="PassMaker.cs" />
+    <Compile Include="Classes\PassMaker.cs" />
+    <Compile Include="ProdNuances.cs" />
     <Compile Include="Recipes.cs">
       <DependentUpon>lhc.tt</DependentUpon>
     </Compile>
@@ -149,6 +153,7 @@
     <Compile Include="Types.cs">
       <DependentUpon>lhc.tt</DependentUpon>
     </Compile>
+    <Compile Include="UserNuances.cs" />
     <Compile Include="Users.cs">
       <DependentUpon>lhc.tt</DependentUpon>
     </Compile>
@@ -157,6 +162,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Pages\ModerationPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\OptionsPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -200,7 +209,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Pages\MainPage.xaml">
+    <Page Include="Pages\CatalogPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -216,8 +225,8 @@
     <Compile Include="Pages\CreatePage.xaml.cs">
       <DependentUpon>CreatePage.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Pages\MainPage.xaml.cs">
-      <DependentUpon>MainPage.xaml</DependentUpon>
+    <Compile Include="Pages\CatalogPage.xaml.cs">
+      <DependentUpon>CatalogPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\UserPage.xaml.cs">
       <DependentUpon>UserPage.xaml</DependentUpon>
@@ -330,6 +339,7 @@
       <DependentUpon>lhc.edmx</DependentUpon>
       <LastGenOutput>lhc.cs</LastGenOutput>
     </Content>
+    <Resource Include="RecipesImages\empty.jpg" />
     <Resource Include="RecipesImages\borcsht.jpg" />
     <Resource Include="RecipesImages\brownie.jpg" />
     <Resource Include="RecipesImages\okroshka.jpg" />

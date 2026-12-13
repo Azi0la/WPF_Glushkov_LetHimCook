@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -42,7 +43,21 @@ namespace LetHimCook.Pages
 
         private void ChangeAvatarBTN_Click(object sender, RoutedEventArgs e)
         {
+            var dlg = new Microsoft.Win32.OpenFileDialog { Filter = "Изображения|*.png;*.jpg;*.jpeg" };
+            if (dlg.ShowDialog() == true)
+            {
+                string fileName = System.IO.Path.GetFileName(dlg.FileName);
+                string targetDir = System.IO.Path.Combine(Environment.CurrentDirectory, "RecipesImages");
+                string targetPath = System.IO.Path.Combine(targetDir, fileName);
 
+                Directory.CreateDirectory(targetDir);
+                File.Copy(dlg.FileName, targetPath, true);
+
+
+                AvatarIm.Source = new BitmapImage(new Uri(targetPath));
+                user.AvatarUrl = fileName;
+                Core.Context.SaveChanges();
+            }
         }
 
         private void RedactBioBTN_Click(object sender, RoutedEventArgs e)
@@ -90,11 +105,11 @@ namespace LetHimCook.Pages
                 return;
             Core.user = null;
 
-            //var mainWindow = Window.GetWindow(this) as MainWindow;
-            //if (mainWindow != null)
-            //{
-            //    mainWindow.ModButt.Visibility = Visibility.Collapsed;
-            //}
+            var mainWindow = Window.GetWindow(this) as MainWindow;
+            if (mainWindow != null)
+            {
+                mainWindow.ModButt.Visibility = Visibility.Collapsed;
+            }
 
             NavigationService.Navigate(new MainPage());
         }

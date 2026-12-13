@@ -53,13 +53,29 @@ namespace LetHimCook.Pages
                 MessageBox.Show("Вход выполнен!");
                 if (Core.user.RoleID == 2) 
                 {
-                    //var mainWindow = Window.GetWindow(this) as MainWindow;
-                    //if (mainWindow != null)
-                    //{
-                    //    mainWindow.ModButt.Visibility = Visibility.Visible;
-                    //}
+                    var mainWindow = Window.GetWindow(this) as MainWindow;
+                    if (mainWindow != null)
+                    {
+                        mainWindow.ModButt.Visibility = Visibility.Visible;
+                    }
                 }
-                NavigationService.Navigate(new MainPage());
+                else
+                {
+                    var mainWindow = Window.GetWindow(this) as MainWindow;
+                    if (mainWindow != null)
+                    {
+                        mainWindow.ModButt.Visibility = Visibility.Collapsed;
+                    }
+                }
+                if(Core.user.RoleID == 3)
+                {
+                    NavigationService.Navigate(new ModerationPage());
+                }
+                else
+                {
+                    NavigationService.Navigate(new MainPage());
+
+                }
                 FailAttempts = 0;
             }
             else
