@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace LetHimCook
 {
+
     public partial class Users
     {
         public string IsPicEnabled
@@ -18,5 +19,6 @@ namespace LetHimCook
                 else return ($"{gg}\\UserImages\\{AvatarUrl}");
             }
         }
+
     }
 }

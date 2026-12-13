@@ -51,7 +51,6 @@
           <Property Name="RecipeID" Type="int" />
           <Property Name="PostID" Type="int" />
           <Property Name="CollectionID" Type="int" />
-          <Property Name="ParentID" Type="int" />
           <Property Name="Text" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="Rating" Type="int" Nullable="false" />
           <Property Name="CreatedAt" Type="datetime" Nullable="false" />
@@ -285,18 +284,6 @@
             </Principal>
             <Dependent Role="Comments">
               <PropertyRef Name="CollectionID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Comments_Comments">
-          <End Role="Comments" Type="Self.Comments" Multiplicity="0..1" />
-          <End Role="Comments1" Type="Self.Comments" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Comments">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Comments1">
-              <PropertyRef Name="ParentID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -627,10 +614,6 @@
             <End Role="Collections" EntitySet="Collections" />
             <End Role="Comments" EntitySet="Comments" />
           </AssociationSet>
-          <AssociationSet Name="FK_Comments_Comments" Association="Self.FK_Comments_Comments">
-            <End Role="Comments" EntitySet="Comments" />
-            <End Role="Comments1" EntitySet="Comments" />
-          </AssociationSet>
           <AssociationSet Name="FK_Comments_Recipes" Association="Self.FK_Comments_Recipes">
             <End Role="Recipes" EntitySet="Recipes" />
             <End Role="Comments" EntitySet="Comments" />
@@ -745,8 +728,8 @@
           <NavigationProperty Name="Recipes" Relationship="Self.FK_BlogPosts_Recipes" FromRole="BlogPosts" ToRole="Recipes" />
           <NavigationProperty Name="RecipeTags" Relationship="Self.FK_RecipeTags_BlogPosts" FromRole="BlogPosts" ToRole="RecipeTags" />
           <NavigationProperty Name="Reports" Relationship="Self.FK_Reports_BlogPosts" FromRole="BlogPosts" ToRole="Reports" />
-          <NavigationProperty Name="Comments" Relationship="LHCModel.FK_Comments_BlogPosts" FromRole="BlogPosts" ToRole="Comments" />
           <NavigationProperty Name="Users" Relationship="LHCModel.FK_BlogPosts_Users" FromRole="BlogPosts" ToRole="Users" />
+          <NavigationProperty Name="Comments" Relationship="LHCModel.FK_Comments_BlogPosts" FromRole="BlogPosts" ToRole="Comments" />
         </EntityType>
         <EntityType Name="CollectionRecipe">
           <Key>
@@ -776,8 +759,8 @@
           <NavigationProperty Name="CollectionRecipe1" Relationship="Self.FK_CollectionRecipe_Collections1" FromRole="Collections" ToRole="CollectionRecipe" />
           <NavigationProperty Name="RecipeTags" Relationship="Self.FK_RecipeTags_Collections" FromRole="Collections" ToRole="RecipeTags" />
           <NavigationProperty Name="Reports" Relationship="Self.FK_Reports_Collections" FromRole="Collections" ToRole="Reports" />
-          <NavigationProperty Name="Comments" Relationship="LHCModel.FK_Comments_Collections" FromRole="Collections" ToRole="Comments" />
           <NavigationProperty Name="Users" Relationship="LHCModel.FK_Collections_Users" FromRole="Collections" ToRole="Users" />
+          <NavigationProperty Name="Comments" Relationship="LHCModel.FK_Comments_Collections" FromRole="Collections" ToRole="Comments" />
         </EntityType>
         <EntityType Name="Difficulties">
           <Key>
@@ -850,8 +833,8 @@
           <NavigationProperty Name="IngRec" Relationship="Self.FK_IngRec_Recipes" FromRole="Recipes" ToRole="IngRec" />
           <NavigationProperty Name="RecipeTags" Relationship="Self.FK_RecipeTags_Recipes" FromRole="Recipes" ToRole="RecipeTags" />
           <NavigationProperty Name="Reports" Relationship="Self.FK_Reports_Recipes" FromRole="Recipes" ToRole="Reports" />
-          <NavigationProperty Name="Comments" Relationship="LHCModel.FK_Comments_Recipes" FromRole="Recipes" ToRole="Comments" />
           <NavigationProperty Name="Users" Relationship="LHCModel.FK_Recipes_Users" FromRole="Recipes" ToRole="Users" />
+          <NavigationProperty Name="Comments" Relationship="LHCModel.FK_Comments_Recipes" FromRole="Recipes" ToRole="Comments" />
         </EntityType>
         <EntityType Name="RecipeTags">
           <Key>
@@ -887,9 +870,9 @@
           <NavigationProperty Name="Collections" Relationship="Self.FK_Reports_Collections" FromRole="Reports" ToRole="Collections" />
           <NavigationProperty Name="Recipes" Relationship="Self.FK_Reports_Recipes" FromRole="Reports" ToRole="Recipes" />
           <NavigationProperty Name="Status" Relationship="Self.FK_Reports_Status" FromRole="Reports" ToRole="Status" />
-          <NavigationProperty Name="Comments" Relationship="LHCModel.FK_Reports_Comments" FromRole="Reports" ToRole="Comments" />
           <NavigationProperty Name="Users" Relationship="LHCModel.FK_Reports_Users" FromRole="Reports" ToRole="Users" />
           <NavigationProperty Name="Users1" Relationship="LHCModel.FK_Reports_Users1" FromRole="Reports" ToRole="Users" />
+          <NavigationProperty Name="Comments" Relationship="LHCModel.FK_Reports_Comments" FromRole="Reports" ToRole="Comments" />
         </EntityType>
         <EntityType Name="Roles">
           <Key>
@@ -1211,28 +1194,7 @@
             <End Role="Status" EntitySet="Status" />
             <End Role="Reports" EntitySet="Reports" />
           </AssociationSet>
-          <EntitySet Name="Comments" EntityType="LHCModel.Comments" />
           <EntitySet Name="sysdiagrams" EntityType="LHCModel.sysdiagrams" />
-          <AssociationSet Name="FK_Comments_BlogPosts" Association="LHCModel.FK_Comments_BlogPosts">
-            <End Role="BlogPosts" EntitySet="BlogPosts" />
-            <End Role="Comments" EntitySet="Comments" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Comments_Collections" Association="LHCModel.FK_Comments_Collections">
-            <End Role="Collections" EntitySet="Collections" />
-            <End Role="Comments" EntitySet="Comments" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Comments_Comments" Association="LHCModel.FK_Comments_Comments">
-            <End Role="Comments" EntitySet="Comments" />
-            <End Role="Comments1" EntitySet="Comments" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Comments_Recipes" Association="LHCModel.FK_Comments_Recipes">
-            <End Role="Recipes" EntitySet="Recipes" />
-            <End Role="Comments" EntitySet="Comments" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Reports_Comments" Association="LHCModel.FK_Reports_Comments">
-            <End Role="Comments" EntitySet="Comments" />
-            <End Role="Reports" EntitySet="Reports" />
-          </AssociationSet>
           <EntitySet Name="Users" EntityType="LHCModel.Users" />
           <AssociationSet Name="FK_BlogPosts_Users" Association="LHCModel.FK_BlogPosts_Users">
             <End Role="Users" EntitySet="Users" />
@@ -1241,10 +1203,6 @@
           <AssociationSet Name="FK_Collections_Users" Association="LHCModel.FK_Collections_Users">
             <End Role="Users" EntitySet="Users" />
             <End Role="Collections" EntitySet="Collections" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Comments_Users" Association="LHCModel.FK_Comments_Users">
-            <End Role="Users" EntitySet="Users" />
-            <End Role="Comments" EntitySet="Comments" />
           </AssociationSet>
           <AssociationSet Name="FK_Favorites_Users" Association="LHCModel.FK_Favorites_Users">
             <End Role="Users" EntitySet="Users" />
@@ -1274,29 +1232,28 @@
             <End Role="Roles" EntitySet="Roles" />
             <End Role="Users" EntitySet="Users" />
           </AssociationSet>
+          <EntitySet Name="Comments" EntityType="LHCModel.Comments" />
+          <AssociationSet Name="FK_Comments_BlogPosts" Association="LHCModel.FK_Comments_BlogPosts">
+            <End Role="BlogPosts" EntitySet="BlogPosts" />
+            <End Role="Comments" EntitySet="Comments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Comments_Collections" Association="LHCModel.FK_Comments_Collections">
+            <End Role="Collections" EntitySet="Collections" />
+            <End Role="Comments" EntitySet="Comments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Comments_Recipes" Association="LHCModel.FK_Comments_Recipes">
+            <End Role="Recipes" EntitySet="Recipes" />
+            <End Role="Comments" EntitySet="Comments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Comments_Users" Association="LHCModel.FK_Comments_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Comments" EntitySet="Comments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Reports_Comments" Association="LHCModel.FK_Reports_Comments">
+            <End Role="Comments" EntitySet="Comments" />
+            <End Role="Reports" EntitySet="Reports" />
+          </AssociationSet>
         </EntityContainer>
-        <EntityType Name="Comments">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="UserID" Type="Int32" Nullable="false" />
-          <Property Name="RecipeID" Type="Int32" />
-          <Property Name="PostID" Type="Int32" />
-          <Property Name="CollectionID" Type="Int32" />
-          <Property Name="ParentID" Type="Int32" />
-          <Property Name="Text" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Rating" Type="Int32" Nullable="false" />
-          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="IsDeleted" Type="Boolean" />
-          <NavigationProperty Name="BlogPosts" Relationship="LHCModel.FK_Comments_BlogPosts" FromRole="Comments" ToRole="BlogPosts" />
-          <NavigationProperty Name="Collections" Relationship="LHCModel.FK_Comments_Collections" FromRole="Comments" ToRole="Collections" />
-          <NavigationProperty Name="Comments1" Relationship="LHCModel.FK_Comments_Comments" FromRole="Comments" ToRole="Comments1" />
-          <NavigationProperty Name="Comments2" Relationship="LHCModel.FK_Comments_Comments" FromRole="Comments1" ToRole="Comments" />
-          <NavigationProperty Name="Recipes" Relationship="LHCModel.FK_Comments_Recipes" FromRole="Comments" ToRole="Recipes" />
-          <NavigationProperty Name="Reports" Relationship="LHCModel.FK_Reports_Comments" FromRole="Comments" ToRole="Reports" />
-          <NavigationProperty Name="Users" Relationship="LHCModel.FK_Comments_Users" FromRole="Comments" ToRole="Users" />
-        </EntityType>
         <EntityType Name="sysdiagrams">
           <Key>
             <PropertyRef Name="diagram_id" />
@@ -1307,66 +1264,6 @@
           <Property Name="version" Type="Int32" />
           <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
         </EntityType>
-        <Association Name="FK_Comments_BlogPosts">
-          <End Type="LHCModel.BlogPosts" Role="BlogPosts" Multiplicity="0..1" />
-          <End Type="LHCModel.Comments" Role="Comments" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="BlogPosts">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Comments">
-              <PropertyRef Name="PostID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Comments_Collections">
-          <End Type="LHCModel.Collections" Role="Collections" Multiplicity="0..1" />
-          <End Type="LHCModel.Comments" Role="Comments" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Collections">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Comments">
-              <PropertyRef Name="CollectionID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Comments_Comments">
-          <End Type="LHCModel.Comments" Role="Comments" Multiplicity="0..1" />
-          <End Type="LHCModel.Comments" Role="Comments1" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Comments">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Comments1">
-              <PropertyRef Name="ParentID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Comments_Recipes">
-          <End Type="LHCModel.Recipes" Role="Recipes" Multiplicity="0..1" />
-          <End Type="LHCModel.Comments" Role="Comments" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Recipes">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Comments">
-              <PropertyRef Name="RecipeID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Reports_Comments">
-          <End Type="LHCModel.Comments" Role="Comments" Multiplicity="0..1" />
-          <End Type="LHCModel.Reports" Role="Reports" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Comments">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Reports">
-              <PropertyRef Name="CommentID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <EntityType Name="Users">
           <Key>
             <PropertyRef Name="ID" />
@@ -1382,7 +1279,6 @@
           <Property Name="IsBanned" Type="Boolean" />
           <NavigationProperty Name="BlogPosts" Relationship="LHCModel.FK_BlogPosts_Users" FromRole="Users" ToRole="BlogPosts" />
           <NavigationProperty Name="Collections" Relationship="LHCModel.FK_Collections_Users" FromRole="Users" ToRole="Collections" />
-          <NavigationProperty Name="Comments" Relationship="LHCModel.FK_Comments_Users" FromRole="Users" ToRole="Comments" />
           <NavigationProperty Name="Favorites" Relationship="LHCModel.FK_Favorites_Users" FromRole="Users" ToRole="Favorites" />
           <NavigationProperty Name="Follows" Relationship="LHCModel.FK_Follows_Users" FromRole="Users" ToRole="Follows" />
           <NavigationProperty Name="Follows1" Relationship="LHCModel.FK_Follows_Users1" FromRole="Users" ToRole="Follows" />
@@ -1390,6 +1286,7 @@
           <NavigationProperty Name="Reports" Relationship="LHCModel.FK_Reports_Users" FromRole="Users" ToRole="Reports" />
           <NavigationProperty Name="Reports1" Relationship="LHCModel.FK_Reports_Users1" FromRole="Users" ToRole="Reports" />
           <NavigationProperty Name="Roles" Relationship="LHCModel.FK_Users_Roles" FromRole="Users" ToRole="Roles" />
+          <NavigationProperty Name="Comments" Relationship="LHCModel.FK_Comments_Users" FromRole="Users" ToRole="Comments" />
         </EntityType>
         <Association Name="FK_BlogPosts_Users">
           <End Type="LHCModel.Users" Role="Users" Multiplicity="1" />
@@ -1412,18 +1309,6 @@
             </Principal>
             <Dependent Role="Collections">
               <PropertyRef Name="AuthorID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Comments_Users">
-          <End Type="LHCModel.Users" Role="Users" Multiplicity="1" />
-          <End Type="LHCModel.Comments" Role="Comments" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Users">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Comments">
-              <PropertyRef Name="UserID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1508,6 +1393,85 @@
             </Principal>
             <Dependent Role="Users">
               <PropertyRef Name="RoleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Comments">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserID" Type="Int32" Nullable="false" />
+          <Property Name="RecipeID" Type="Int32" />
+          <Property Name="PostID" Type="Int32" />
+          <Property Name="CollectionID" Type="Int32" />
+          <Property Name="Text" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Rating" Type="Int32" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IsDeleted" Type="Boolean" />
+          <NavigationProperty Name="BlogPosts" Relationship="LHCModel.FK_Comments_BlogPosts" FromRole="Comments" ToRole="BlogPosts" />
+          <NavigationProperty Name="Collections" Relationship="LHCModel.FK_Comments_Collections" FromRole="Comments" ToRole="Collections" />
+          <NavigationProperty Name="Recipes" Relationship="LHCModel.FK_Comments_Recipes" FromRole="Comments" ToRole="Recipes" />
+          <NavigationProperty Name="Users" Relationship="LHCModel.FK_Comments_Users" FromRole="Comments" ToRole="Users" />
+          <NavigationProperty Name="Reports" Relationship="LHCModel.FK_Reports_Comments" FromRole="Comments" ToRole="Reports" />
+        </EntityType>
+        <Association Name="FK_Comments_BlogPosts">
+          <End Type="LHCModel.BlogPosts" Role="BlogPosts" Multiplicity="0..1" />
+          <End Type="LHCModel.Comments" Role="Comments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BlogPosts">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Comments">
+              <PropertyRef Name="PostID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Comments_Collections">
+          <End Type="LHCModel.Collections" Role="Collections" Multiplicity="0..1" />
+          <End Type="LHCModel.Comments" Role="Comments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Collections">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Comments">
+              <PropertyRef Name="CollectionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Comments_Recipes">
+          <End Type="LHCModel.Recipes" Role="Recipes" Multiplicity="0..1" />
+          <End Type="LHCModel.Comments" Role="Comments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Recipes">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Comments">
+              <PropertyRef Name="RecipeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Comments_Users">
+          <End Type="LHCModel.Users" Role="Users" Multiplicity="1" />
+          <End Type="LHCModel.Comments" Role="Comments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Comments">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Reports_Comments">
+          <End Type="LHCModel.Comments" Role="Comments" Multiplicity="0..1" />
+          <End Type="LHCModel.Reports" Role="Reports" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Comments">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Reports">
+              <PropertyRef Name="CommentID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1680,22 +1644,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="Comments">
-            <EntityTypeMapping TypeName="LHCModel.Comments">
-              <MappingFragment StoreEntitySet="Comments">
-                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
-                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
-                <ScalarProperty Name="Rating" ColumnName="Rating" />
-                <ScalarProperty Name="Text" ColumnName="Text" />
-                <ScalarProperty Name="ParentID" ColumnName="ParentID" />
-                <ScalarProperty Name="CollectionID" ColumnName="CollectionID" />
-                <ScalarProperty Name="PostID" ColumnName="PostID" />
-                <ScalarProperty Name="RecipeID" ColumnName="RecipeID" />
-                <ScalarProperty Name="UserID" ColumnName="UserID" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="sysdiagrams">
             <EntityTypeMapping TypeName="LHCModel.sysdiagrams">
               <MappingFragment StoreEntitySet="sysdiagrams">
@@ -1718,6 +1666,21 @@
                 <ScalarProperty Name="Password" ColumnName="Password" />
                 <ScalarProperty Name="Email" ColumnName="Email" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Comments">
+            <EntityTypeMapping TypeName="LHCModel.Comments">
+              <MappingFragment StoreEntitySet="Comments">
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="Rating" ColumnName="Rating" />
+                <ScalarProperty Name="Text" ColumnName="Text" />
+                <ScalarProperty Name="CollectionID" ColumnName="CollectionID" />
+                <ScalarProperty Name="PostID" ColumnName="PostID" />
+                <ScalarProperty Name="RecipeID" ColumnName="RecipeID" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

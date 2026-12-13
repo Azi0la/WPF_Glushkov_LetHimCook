@@ -28,7 +28,7 @@
                     <ColumnDefinition Width="1.5*"/>
                 </Grid.ColumnDefinitions>
 
-                <Image Source="{Binding MainImage}" Width="150" Height="100" 
+                <Image Source="{Binding IsPicEnabled}" Width="150" Height="100" 
                Margin="10" Grid.Row="0"
                HorizontalAlignment="Left"/>
                 <StackPanel Grid.Column="1" Orientation="Vertical">

@@ -25,6 +25,7 @@ namespace LetHimCook.Pages
         private List<Tags> tags = Core.Context.Tags.ToList();
         private List<Comments> comments = Core.Context.Comments.ToList();
         private List<Users> users = Core.Context.Users.ToList();
+        private List<Favorites> favorites = Core.Context.Favorites.ToList();
 
         Recipes recipe;
         
@@ -37,15 +38,27 @@ namespace LetHimCook.Pages
             Core.Context.SaveChanges();
             
 
-            if(Core.user != null && Core.user.RoleID == 2)
+            if(Core.user != null)
             {
-                AuthComplBTN.Visibility = Visibility.Collapsed;
-                RecipeComplBTN.Visibility = Visibility.Collapsed;
-                AuthDelBTN.Visibility = Visibility.Visible;
-                RecipeDelBTN.Visibility = Visibility.Visible;
+                FavoriteBTN.IsEnabled = true;
+                if (Core.user.RoleID == 2)
+                {
+                    AuthComplBTN.Visibility = Visibility.Collapsed;
+                    RecipeComplBTN.Visibility = Visibility.Collapsed;
+                    AuthDelBTN.Visibility = Visibility.Visible;
+                    RecipeDelBTN.Visibility = Visibility.Visible;
+                }
+                if(favorites.FirstOrDefault(f => f.RecipeID == recipe.ID && f.UserID == Core.user.ID) != null){
+                    FavoriteBTN.Content = ("Из избранного");
+                    FavoriteBTN.Background = Brushes.Purple;
+                }
+            }
+            else
+            {
+                FavoriteBTN.IsEnabled = false;
             }
 
-            ReviewList.ItemsSource = null;
+                ReviewList.ItemsSource = null;
             ReviewList.ItemsSource = comments.Where(c => c.RecipeID == recipe.ID).ToList();
             int count = recipe.Comments.Count;
             CountTB.Text = "Кол-во отзывов: " + count;
@@ -62,7 +75,7 @@ namespace LetHimCook.Pages
 
         private void ReviewBTN_Click(object sender, RoutedEventArgs e)
         {
-
+            NavigationService.Navigate(new ReviewPage(recipe as Recipes));
         }
 
         private void BackBTN_Click(object sender, RoutedEventArgs e)
@@ -196,28 +209,6 @@ namespace LetHimCook.Pages
                 document.Paragraphs.Add();
 
 
-                var recipeComments = comments.Where(c => c.RecipeID == recipe.ID).ToList();
-                if (recipeComments.Any())
-                {
-                    Word.Paragraph reviewsTitle = document.Paragraphs.Add();
-                    Word.Range reviewsTitleRange = reviewsTitle.Range;
-                    reviewsTitleRange.Text = $"Отзывы ({recipeComments.Count})";
-                    try { reviewsTitle.set_Style("Заголовок 2"); } catch { reviewsTitle.set_Style("Heading 2"); }
-                    reviewsTitleRange.InsertParagraphAfter();
-
-                    foreach (var comment in recipeComments)
-                    {
-                        string commentAuthor = users.FirstOrDefault(u => u.ID == comment.UserID)?.Name ?? "Аноним";
-
-                        Word.Paragraph reviewParagraph = document.Paragraphs.Add();
-                        Word.Range reviewRange = reviewParagraph.Range;
-                        reviewRange.Text = $"{commentAuthor}: {comment.Text}";
-                        reviewRange.Font.Size = 10;
-                        reviewRange.Font.Italic = 1;
-                        reviewRange.InsertParagraphAfter();
-                    }
-                }
-
                 foreach (Word.Section section in document.Sections)
                 {
                     Word.HeaderFooter footer = section.Footers[Word.WdHeaderFooterIndex.wdHeaderFooterPrimary];
@@ -252,7 +243,26 @@ namespace LetHimCook.Pages
 
         private void FavoriteBTN_Click(object sender, RoutedEventArgs e)
         {
-
+            if(favorites.FirstOrDefault(f => f.RecipeID == recipe.ID && f.UserID == Core.user.ID) == null)
+            {
+                Favorites fav = new Favorites 
+                {
+                    RecipeID = recipe.ID,
+                    UserID = Core.user.ID
+                };
+                Core.Context.Favorites.Add(fav);
+                Core.Context.SaveChanges();
+                FavoriteBTN.Content = ("Из избранного");
+                FavoriteBTN.Background = Brushes.Purple;
+            }
+            else
+            {
+                Favorites fav = favorites.FirstOrDefault(f => f.RecipeID == recipe.ID && f.UserID == Core.user.ID);
+                Core.Context.Favorites.Remove(fav);
+                Core.Context.SaveChanges();
+                FavoriteBTN.Content = ("В избранное");
+                FavoriteBTN.ClearValue(BackgroundProperty);
+            }
         }
     }
 }
