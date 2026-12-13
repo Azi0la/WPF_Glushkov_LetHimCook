@@ -21,6 +21,8 @@ namespace LetHimCook.Pages
     public partial class MainPage : Page
     {
         private List<Recipes> recipes = Core.Context.Recipes.ToList();
+        private List<BlogPosts> posts = Core.Context.BlogPosts.ToList();
+        private List<Collections> collections = Core.Context.Collections.ToList();
         private List<RecipeTags> rt = Core.Context.RecipeTags.ToList();
         private List<Tags> t = Core.Context.Tags.ToList();
 
@@ -33,6 +35,10 @@ namespace LetHimCook.Pages
             List<String> sorting = new List<String> { "По Названию", "По Оценке" };
             RecipeList.ItemsSource = null;
             RecipeList.ItemsSource = recipes;
+            PostList.ItemsSource = null;
+            PostList.ItemsSource = posts;
+            CollectionList.ItemsSource = null;
+            CollectionList.ItemsSource = collections;
             FilterBox.ItemsSource = sorting;
             TagList.ItemsSource = tags;
 
@@ -97,6 +103,16 @@ namespace LetHimCook.Pages
         private void TagBox_Click(object sender, RoutedEventArgs e)
         {
             Search();
+        }
+
+        private void PostList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            NavigationService.Navigate(new PostPage(PostList.SelectedItem as BlogPosts));
+        }
+
+        private void CollectionList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            NavigationService.Navigate(new CollectionPage(CollectionList.SelectedItem as Collections));
         }
     }
 }

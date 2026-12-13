@@ -16,16 +16,15 @@ namespace LetHimCook
     {
         public BlogPosts()
         {
+            this.Comments = new HashSet<Comments>();
             this.RecipeTags = new HashSet<RecipeTags>();
             this.Reports = new HashSet<Reports>();
-            this.Comments = new HashSet<Comments>();
         }
     
         public int ID { get; set; }
         public int AuthorID { get; set; }
         public string Title { get; set; }
         public string Context { get; set; }
-        public string MainImage { get; set; }
         public Nullable<int> RecipeID { get; set; }
         public Nullable<bool> IsPublished { get; set; }
         public Nullable<int> ViewsCount { get; set; }
@@ -33,9 +32,9 @@ namespace LetHimCook
         public Nullable<System.DateTime> UpdatedAt { get; set; }
     
         public virtual Recipes Recipes { get; set; }
+        public virtual Users Users { get; set; }
+        public virtual ICollection<Comments> Comments { get; set; }
         public virtual ICollection<RecipeTags> RecipeTags { get; set; }
         public virtual ICollection<Reports> Reports { get; set; }
-        public virtual ICollection<Comments> Comments { get; set; }
-        public virtual Users Users { get; set; }
     }
 }

@@ -55,14 +55,7 @@
                                 <TextBlock Text="{Binding Title}"/>
                                 <TextBlock Text="{Binding Users.Name, StringFormat=Автор: {0}}"/>
                                 <TextBlock Text="{Binding Rating, StringFormat=Рейтинг: {0}}"/>
-                                <TextBlock>
-                                    <TextBlock.Text>
-                                        <MultiBinding StringFormat="Оценка: {0}({1})">
-                                            <Binding Path="Rating"/>
-                                            <Binding Path="ReviewCount"/>
-                                        </MultiBinding>
-                                    </TextBlock.Text>
-                                </TextBlock>
+                                <TextBlock Text="{Binding ViewsCount, StringFormat=Просмотры: {0}}"/>
                             </StackPanel>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
@@ -75,10 +68,46 @@
                 </ListBox>
             </TabItem>
             <TabItem Header="Посты">
-                
+                <ListBox ScrollViewer.HorizontalScrollBarVisibility="Disabled" x:Name="PostList"
+MouseDoubleClick="PostList_MouseDoubleClick"  Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="1" d:ItemsSource="{d:SampleData ItemCount=5}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Title}"/>
+                                <TextBlock Text="{Binding Users.Name, StringFormat=Автор: {0}}"/>
+                                <TextBlock Text="{Binding Rating, StringFormat=Рейтинг: {0}}"/>
+                                <TextBlock Text="{Binding ViewsCount, StringFormat=Просмотры: {0}}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel HorizontalAlignment="Stretch">
+                            </WrapPanel>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                </ListBox>
             </TabItem>
             <TabItem Header="Коллекции">
-                
+                <ListBox ScrollViewer.HorizontalScrollBarVisibility="Disabled" x:Name="CollectionList"
+MouseDoubleClick="CollectionList_MouseDoubleClick"  Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="1" d:ItemsSource="{d:SampleData ItemCount=5}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Title}"/>
+                                <TextBlock Text="{Binding Users.Name, StringFormat=Автор: {0}}"/>
+                                <TextBlock Text="{Binding Rating, StringFormat=Рейтинг: {0}}"/>
+                                <TextBlock Text="{Binding ViewsCount, StringFormat=Просмотры: {0}}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel HorizontalAlignment="Stretch">
+                            </WrapPanel>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                </ListBox>
             </TabItem>
         </TabControl>
 

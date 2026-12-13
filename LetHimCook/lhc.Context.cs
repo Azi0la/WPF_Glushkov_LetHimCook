@@ -25,9 +25,7 @@ namespace LetHimCook
             throw new UnintentionalCodeFirstException();
         }
     
-        public DbSet<BlogPosts> BlogPosts { get; set; }
         public DbSet<CollectionRecipe> CollectionRecipe { get; set; }
-        public DbSet<Collections> Collections { get; set; }
         public DbSet<Difficulties> Difficulties { get; set; }
         public DbSet<Favorites> Favorites { get; set; }
         public DbSet<Follows> Follows { get; set; }
@@ -40,8 +38,10 @@ namespace LetHimCook
         public DbSet<Status> Status { get; set; }
         public DbSet<Tags> Tags { get; set; }
         public DbSet<Types> Types { get; set; }
-        public DbSet<Comments> Comments { get; set; }
         public DbSet<sysdiagrams> sysdiagrams { get; set; }
         public DbSet<Users> Users { get; set; }
+        public DbSet<Comments> Comments { get; set; }
+        public DbSet<BlogPosts> BlogPosts { get; set; }
+        public DbSet<Collections> Collections { get; set; }
     }
 }

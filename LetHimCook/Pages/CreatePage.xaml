@@ -30,11 +30,11 @@
                            HorizontalAlignment="Center"/>
                 <Grid Grid.Row="1">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="2*"/>
-                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <StackPanel Grid.Column="0">
+                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
 
                         <TextBlock Text="Название рецепта" Margin="0,0,0,5"/>
                         <TextBox x:Name="TitleTB" 
@@ -79,7 +79,45 @@
 
                     </StackPanel>
 
-                    <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                    <StackPanel Grid.Column="1">
+                        <StackPanel Margin="0,0,0,20">
+                            <TextBlock Text="Добавленные теги"/>
+                            <ListBox x:Name="AddTagListBox" 
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                     MouseDoubleClick="AddTagListBox_MouseDoubleClick">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Name}"/>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel HorizontalAlignment="Stretch">
+                                        </WrapPanel>
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                            </ListBox>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Доступные теги"/>
+                            <ListBox x:Name="FullTagListBox" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                     MouseDoubleClick="FullTagListBox_MouseDoubleClick">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Name}"/>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel HorizontalAlignment="Stretch">
+                                        </WrapPanel>
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                            </ListBox>
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Column="2" Margin="5,0,10,0">
                         <StackPanel Grid.Column="0">
                             <TextBlock Text="Время приготовления (мин)" Margin="0,0,0,5"/>
                             <TextBox x:Name="CookingTimeTextBox" 

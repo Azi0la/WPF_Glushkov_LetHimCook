@@ -93,6 +93,12 @@
                     <TabItem Header="Коллекции">
 
                     </TabItem>
+                    <TabItem Header="Ваши избранные">
+
+                    </TabItem>
+                    <TabItem Header="Ваши репорты">
+                        
+                    </TabItem>
                 </TabControl>
             </Grid>
         </Grid>

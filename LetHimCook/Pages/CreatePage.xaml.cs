@@ -28,11 +28,16 @@ namespace LetHimCook.Pages
         private string _savedRelativePath;
         Recipes recipe;
         private List<Recipes> recipes = Core.Context.Recipes.ToList();
+        private List<Tags> tags = Core.Context.Tags.ToList();
+        private List<Tags> Chosentags = new List<Tags>();
 
         public CreatePage()
         {
             InitializeComponent();
+            
             recipe = new Recipes();
+            FullTagListBox.ItemsSource = tags;
+            AddTagListBox.ItemsSource = Chosentags;
         }
 
         private void SelectBTN_Click(object sender, RoutedEventArgs e)
@@ -80,6 +85,19 @@ namespace LetHimCook.Pages
 
                 Core.Context.Recipes.Add(recipe);
                 Core.Context.SaveChanges();
+
+                foreach(Tags tag in Chosentags)
+                {
+                    RecipeTags rt = new RecipeTags
+                    {
+                        TagID = tag.ID,
+                        RecipeID = recipe.ID,
+                        TypeID = 1
+                    };
+                    Core.Context.RecipeTags.Add(rt);
+                    
+                }
+                Core.Context.SaveChanges();
                 MessageBox.Show("Рецепт создан!");
                 NavigationService.Navigate(new MainPage());
 
@@ -91,6 +109,22 @@ namespace LetHimCook.Pages
         {
             Regex regex = new Regex("[^0-9]+");
             e.Handled = regex.IsMatch(e.Text);
+        }
+
+        private void AddTagListBox_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            tags.Add(AddTagListBox.SelectedItem as Tags);
+            Chosentags.Remove(AddTagListBox.SelectedItem as Tags);
+            FullTagListBox.ItemsSource = tags;
+            AddTagListBox.ItemsSource = Chosentags;
+        }
+
+        private void FullTagListBox_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            Chosentags.Add(FullTagListBox.SelectedItem as Tags);
+            tags.Remove(FullTagListBox.SelectedItem as Tags);
+            FullTagListBox.ItemsSource = tags;
+            AddTagListBox.ItemsSource = Chosentags;
         }
     }
 }

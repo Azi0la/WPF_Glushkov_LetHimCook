@@ -1,0 +1,29 @@
+﻿<Page x:Class="LetHimCook.Pages.ReportPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:LetHimCook.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="ReportPage"
+      Background="{DynamicResource WindowBackgroundBrush}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="6.5*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="1">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Label Content="Жалоба на " FontSize="30" x:Name="NameLB"/>
+                <StackPanel>
+                    <Label Content="Содержание жалобы:" FontSize="16"/>
+                    <TextBox x:Name="ReportTB" Width="250" Height="75" TextWrapping="Wrap"/>
+                </StackPanel>
+                <Button x:Name="SaveBTN" Content="Отправить" Click="SaveBTN_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

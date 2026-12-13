@@ -5,9 +5,7 @@
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
       <Diagram DiagramId="9363a9694aa6451f87239f7d53cd4329" Name="Diagram1" ZoomLevel="73">
-        <EntityTypeShape EntityType="LHCModel.BlogPosts" Width="1.5" PointX="5.25" PointY="12.75" IsExpanded="true" />
         <EntityTypeShape EntityType="LHCModel.CollectionRecipe" Width="1.5" PointX="7.5" PointY="19" IsExpanded="true" />
-        <EntityTypeShape EntityType="LHCModel.Collections" Width="1.5" PointX="5.25" PointY="18.125" IsExpanded="true" />
         <EntityTypeShape EntityType="LHCModel.Difficulties" Width="1.5" PointX="6" PointY="10" IsExpanded="true" />
         <EntityTypeShape EntityType="LHCModel.Favorites" Width="1.5" PointX="8.25" PointY="15.75" IsExpanded="true" />
         <EntityTypeShape EntityType="LHCModel.Follows" Width="1.5" PointX="5.25" PointY="25.625" IsExpanded="true" />
@@ -20,14 +18,7 @@
         <EntityTypeShape EntityType="LHCModel.Status" Width="1.5" PointX="10.5" PointY="19.75" IsExpanded="true" />
         <EntityTypeShape EntityType="LHCModel.Tags" Width="1.5" PointX="11.25" PointY="7.625" IsExpanded="true" />
         <EntityTypeShape EntityType="LHCModel.Types" Width="1.5" PointX="11.25" PointY="24" IsExpanded="true" />
-        <AssociationConnector Association="LHCModel.FK_BlogPosts_Recipes" ManuallyRouted="false" />
-        <AssociationConnector Association="LHCModel.FK_RecipeTags_BlogPosts" ManuallyRouted="false" />
-        <AssociationConnector Association="LHCModel.FK_Reports_BlogPosts" ManuallyRouted="false" />
-        <AssociationConnector Association="LHCModel.FK_CollectionRecipe_Collections" ManuallyRouted="false" />
-        <AssociationConnector Association="LHCModel.FK_CollectionRecipe_Collections1" ManuallyRouted="false" />
         <AssociationConnector Association="LHCModel.FK_CollectionRecipe_Recipes" ManuallyRouted="false" />
-        <AssociationConnector Association="LHCModel.FK_RecipeTags_Collections" ManuallyRouted="false" />
-        <AssociationConnector Association="LHCModel.FK_Reports_Collections" ManuallyRouted="false" />
         <AssociationConnector Association="LHCModel.FK_Recipes_Difficulties" ManuallyRouted="false" />
         <AssociationConnector Association="LHCModel.FK_Favorites_Recipes" ManuallyRouted="false" />
         <AssociationConnector Association="LHCModel.FK_IngRec_Ingridients" ManuallyRouted="false" />
@@ -39,8 +30,6 @@
         <AssociationConnector Association="LHCModel.FK_Reports_Status" ManuallyRouted="false" />
         <EntityTypeShape EntityType="LHCModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="0.75" />
         <EntityTypeShape EntityType="LHCModel.Users" Width="1.5" PointX="3" PointY="14.5" />
-        <AssociationConnector Association="LHCModel.FK_BlogPosts_Users" />
-        <AssociationConnector Association="LHCModel.FK_Collections_Users" />
         <AssociationConnector Association="LHCModel.FK_Favorites_Users" />
         <AssociationConnector Association="LHCModel.FK_Follows_Users" />
         <AssociationConnector Association="LHCModel.FK_Follows_Users1" />
@@ -49,11 +38,22 @@
         <AssociationConnector Association="LHCModel.FK_Reports_Users1" />
         <AssociationConnector Association="LHCModel.FK_Users_Roles" />
         <EntityTypeShape EntityType="LHCModel.Comments" Width="1.5" PointX="10.5" PointY="13.625" />
-        <AssociationConnector Association="LHCModel.FK_Comments_BlogPosts" />
-        <AssociationConnector Association="LHCModel.FK_Comments_Collections" />
         <AssociationConnector Association="LHCModel.FK_Comments_Recipes" />
         <AssociationConnector Association="LHCModel.FK_Comments_Users" />
         <AssociationConnector Association="LHCModel.FK_Reports_Comments" />
+        <EntityTypeShape EntityType="LHCModel.BlogPosts" Width="1.5" PointX="13.5" PointY="9.25" />
+        <AssociationConnector Association="LHCModel.FK_BlogPosts_Recipes" />
+        <AssociationConnector Association="LHCModel.FK_BlogPosts_Users" />
+        <AssociationConnector Association="LHCModel.FK_Comments_BlogPosts" />
+        <AssociationConnector Association="LHCModel.FK_RecipeTags_BlogPosts" />
+        <AssociationConnector Association="LHCModel.FK_Reports_BlogPosts" />
+        <EntityTypeShape EntityType="LHCModel.Collections" Width="1.5" PointX="5.25" PointY="15" />
+        <AssociationConnector Association="LHCModel.FK_CollectionRecipe_Collections" />
+        <AssociationConnector Association="LHCModel.FK_CollectionRecipe_Collections1" />
+        <AssociationConnector Association="LHCModel.FK_Collections_Users" />
+        <AssociationConnector Association="LHCModel.FK_Comments_Collections" />
+        <AssociationConnector Association="LHCModel.FK_RecipeTags_Collections" />
+        <AssociationConnector Association="LHCModel.FK_Reports_Collections" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

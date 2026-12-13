@@ -18,16 +18,15 @@ namespace LetHimCook
         {
             this.CollectionRecipe = new HashSet<CollectionRecipe>();
             this.CollectionRecipe1 = new HashSet<CollectionRecipe>();
+            this.Comments = new HashSet<Comments>();
             this.RecipeTags = new HashSet<RecipeTags>();
             this.Reports = new HashSet<Reports>();
-            this.Comments = new HashSet<Comments>();
         }
     
         public int ID { get; set; }
         public int AuthorID { get; set; }
         public string Title { get; set; }
         public string Context { get; set; }
-        public string MainImage { get; set; }
         public Nullable<bool> IsPublished { get; set; }
         public Nullable<int> ViewsCount { get; set; }
         public Nullable<System.DateTime> CreatedAt { get; set; }
@@ -35,9 +34,9 @@ namespace LetHimCook
     
         public virtual ICollection<CollectionRecipe> CollectionRecipe { get; set; }
         public virtual ICollection<CollectionRecipe> CollectionRecipe1 { get; set; }
+        public virtual Users Users { get; set; }
+        public virtual ICollection<Comments> Comments { get; set; }
         public virtual ICollection<RecipeTags> RecipeTags { get; set; }
         public virtual ICollection<Reports> Reports { get; set; }
-        public virtual ICollection<Comments> Comments { get; set; }
-        public virtual Users Users { get; set; }
     }
 }
