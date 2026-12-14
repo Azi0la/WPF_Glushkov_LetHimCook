@@ -23,6 +23,11 @@ namespace LetHimCook.Pages
     {
         Users user;
         private static List<Recipes> recipes = Core.Context.Recipes.ToList();
+        private static List<BlogPosts> posts = Core.Context.BlogPosts.ToList();
+        private static List<Collections> collections = Core.Context.Collections.ToList();
+        private static List<Recipes> favrecipes = Core.Context.Recipes.ToList();
+        private static List<Reports> reports = Core.Context.Reports.ToList();
+
         public UserPage(Users _user)
         {
             InitializeComponent();
@@ -34,14 +39,17 @@ namespace LetHimCook.Pages
         private void LoadRecipes()
         {
             HistoryList.ItemsSource = user.Recipes?.OrderByDescending(r => r.CreatedAt).ToList();
+            PostList.ItemsSource = Core.Context.BlogPosts.Where(p => p.AuthorID == user.ID).ToList();
+            CollectionList.ItemsSource = Core.Context.Collections.Where(c => c.AuthorID == user.ID).ToList();
         }
 
         private void DelBTN_Click(object sender, RoutedEventArgs e)
         {
-            if (HistoryList.SelectedItem is Recipes selectedRecipe)
+            // Удаление рецепта
+            if (HistoryList.IsVisible && HistoryList.SelectedItem is Recipes recipe)
             {
                 var result = MessageBox.Show(
-                    $"Удалить рецепт «{selectedRecipe.Title}»?\nВсе комментарии к нему тоже будут удалены.",
+                    $"Удалить рецепт «{recipe.Title}»?\nВсе связанные комментарии тоже будут удалены.",
                     "Подтверждение удаления",
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Warning);
@@ -49,14 +57,53 @@ namespace LetHimCook.Pages
                 if (result != MessageBoxResult.Yes)
                     return;
 
-                Judgment.Delete(selectedRecipe, user);
-
+                Judgment.DeleteRec(recipe, user);
                 LoadRecipes();
-                DelBTN.IsEnabled = false;
-                MessageBox.Show("Рецепт и связанные комментарии успешно удалены.",
-                                "Готово", MessageBoxButton.OK, MessageBoxImage.Information);
 
+                MessageBox.Show("Рецепт успешно удалён.");
             }
+
+            // Удаление поста
+            else if (PostList.IsVisible && PostList.SelectedItem is BlogPosts post)
+            {
+                var result = MessageBox.Show(
+                    $"Удалить пост «{post.Title}»?\nВсе комментарии к нему тоже будут удалены.",
+                    "Подтверждение удаления",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning);
+
+                if (result != MessageBoxResult.Yes)
+                    return;
+
+                Judgment.DeletePost(post, user);
+
+                PostList.ItemsSource = Core.Context.BlogPosts
+                    .Where(p => p.AuthorID == user.ID).ToList();
+
+                MessageBox.Show("Пост успешно удалён.");
+            }
+
+            // Удаление коллекции
+            else if (CollectionList.IsVisible && CollectionList.SelectedItem is Collections collection)
+            {
+                var result = MessageBox.Show(
+                    $"Удалить коллекцию «{collection.Title}»?\nВсе комментарии и связи с рецептами будут удалены.",
+                    "Подтверждение удаления",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning);
+
+                if (result != MessageBoxResult.Yes)
+                    return;
+
+                Judgment.DeleteCollection(collection, user);
+
+                CollectionList.ItemsSource = Core.Context.Collections
+                    .Where(c => c.AuthorID == user.ID).ToList();
+
+                MessageBox.Show("Коллекция успешно удалена.");
+            }
+
+            DelBTN.IsEnabled = false;
         }
 
         private void HistoryList_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -88,6 +135,21 @@ namespace LetHimCook.Pages
         private void OptionsBTN_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new OptionsPage(Core.user));
+        }
+
+        private void PostList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            DelBTN.IsEnabled = PostList.SelectedItem != null;
+        }
+
+        private void CollectionList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            DelBTN.IsEnabled = CollectionList.SelectedItem != null;
+        }
+
+        private void FavList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            NavigationService.Navigate(new RecipePage(FavList.SelectedItem as Recipes));
         }
     }
 }

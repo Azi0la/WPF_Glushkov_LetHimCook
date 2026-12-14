@@ -1,6 +1,7 @@
 ﻿using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -28,8 +29,8 @@ namespace LetHimCook.Pages
         private string _savedRelativePath;
         Recipes recipe;
         private List<Recipes> recipes = Core.Context.Recipes.ToList();
-        private List<Tags> tags = Core.Context.Tags.ToList();
-        private List<Tags> Chosentags = new List<Tags>();
+        private ObservableCollection<Tags> tags = new ObservableCollection<Tags>(Core.Context.Tags.ToList());
+        private ObservableCollection<Tags> Chosentags = new ObservableCollection<Tags>();
 
         public CreatePage()
         {
@@ -113,18 +114,20 @@ namespace LetHimCook.Pages
 
         private void AddTagListBox_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            tags.Add(AddTagListBox.SelectedItem as Tags);
-            Chosentags.Remove(AddTagListBox.SelectedItem as Tags);
-            FullTagListBox.ItemsSource = tags;
-            AddTagListBox.ItemsSource = Chosentags;
+            if (AddTagListBox.SelectedItem is Tags tag)
+            {
+                Chosentags.Remove(tag);
+                tags.Add(tag);
+            }
         }
 
         private void FullTagListBox_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            Chosentags.Add(FullTagListBox.SelectedItem as Tags);
-            tags.Remove(FullTagListBox.SelectedItem as Tags);
-            FullTagListBox.ItemsSource = tags;
-            AddTagListBox.ItemsSource = Chosentags;
+            if (FullTagListBox.SelectedItem is Tags tag)
+            {
+                tags.Remove(tag);
+                Chosentags.Add(tag);
+            }
         }
     }
 }

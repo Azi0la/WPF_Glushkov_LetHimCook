@@ -53,30 +53,32 @@
                      SelectionChanged="HistoryList_SelectionChanged">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <StackPanel>
+                            <StackPanel Orientation="Horizontal">
                                 <Image Source="{Binding MainImage}" 
-                               Height="90" 
+                               Height="75"
+                               Width="100"
                                Stretch="UniformToFill"
                                Margin="0,0,0,6"/>
 
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}" 
+                                      FontWeight="SemiBold"
+                                      TextWrapping="Wrap"
+                                      MaxHeight="40"
+                                      TextTrimming="CharacterEllipsis"/>
 
-                                <TextBlock Text="{Binding Title}" 
-                                   FontWeight="SemiBold"
-                                   TextWrapping="Wrap"
-                                   MaxHeight="40"
-                                   TextTrimming="CharacterEllipsis"/>
-
-                                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                    <TextBlock Text="{Binding Rating, StringFormat= Оценка: {0}}" 
-                                       FontSize="12"/>
-                                    <TextBlock Text="{Binding ViewsCount, StringFormat= Просмотры: {0}}" 
-                                        FontSize="12"/>
-                                    <TextBlock Text="{Binding CookingTime, StringFormat= Время: {0}}" 
-                                       FontSize="12"
-                                       Foreground="Gray"
-                                       Margin="6,0,0,0"/>
-                                </StackPanel>
-                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                                <TextBlock Text="{Binding Rating, StringFormat= Оценка: {0}}" 
+                                           FontSize="12"/>
+                                                <TextBlock Text="{Binding ViewsCount, StringFormat= Просмотры: {0}}" 
+                                           FontSize="12"/>
+                                                <TextBlock Text="{Binding CookingTime, StringFormat= Время: {0}}" 
+                                           FontSize="12"
+                                           Foreground="Gray"
+                                           Margin="6,0,0,0"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </StackPanel>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                     <ListBox.ItemsPanel>
@@ -88,16 +90,107 @@
                 </ListBox>
                 </TabItem>
                     <TabItem Header="Посты">
-
-                    </TabItem>
+                        
+                            <ListBox ScrollViewer.HorizontalScrollBarVisibility="Disabled" x:Name="PostList"
+SelectionChanged="PostList_SelectionChanged"  Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="1" d:ItemsSource="{d:SampleData ItemCount=5}">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}"/>
+                                            <TextBlock Text="{Binding Rating, StringFormat=Рейтинг: {0}}"/>
+                                            <TextBlock Text="{Binding ViewsCount, StringFormat=Просмотры: {0}}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel HorizontalAlignment="Stretch">
+                                        </WrapPanel>
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                            </ListBox>
+                        </TabItem>
                     <TabItem Header="Коллекции">
-
+                        <ListBox ScrollViewer.HorizontalScrollBarVisibility="Disabled" x:Name="CollectionList"
+SelectionChanged="CollectionList_SelectionChanged"  Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="1" d:ItemsSource="{d:SampleData ItemCount=5}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}"/>
+                                        <TextBlock Text="{Binding Rating, StringFormat=Рейтинг: {0}}"/>
+                                        <TextBlock Text="{Binding ViewsCount, StringFormat=Просмотры: {0}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel HorizontalAlignment="Stretch">
+                                    </WrapPanel>
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                        </ListBox>
                     </TabItem>
                     <TabItem Header="Ваши избранные">
+                        <ListBox x:Name="FavList" ScrollViewer.HorizontalScrollBarVisibility="Disabled" d:ItemsSource="{d:SampleData ItemCount=5}"
+     MouseDoubleClick="FavList_MouseDoubleClick">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Source="{Binding MainImage}" 
+               Height="75"
+               Width="100"
+               Stretch="UniformToFill"
+               Margin="0,0,0,6"/>
 
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}" 
+                      FontWeight="SemiBold"
+                      TextWrapping="Wrap"
+                      MaxHeight="40"
+                      TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding Users.Name, StringFormat= Автор: {0}}" 
+                                             FontSize="14"/>
+
+                                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                                <TextBlock Text="{Binding Rating, StringFormat= Оценка: {0}}" 
+                           FontSize="12"/>
+                                                <TextBlock Text="{Binding ViewsCount, StringFormat= Просмотры: {0}}" 
+                           FontSize="12"/>
+                                                <TextBlock Text="{Binding CookingTime, StringFormat= Время: {0}}" 
+                           FontSize="12"
+                           Foreground="Gray"
+                           Margin="6,0,0,0"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel HorizontalAlignment="Stretch" Orientation="Vertical">
+                                    </WrapPanel>
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                        </ListBox>
                     </TabItem>
                     <TabItem Header="Ваши репорты">
-                        
+                        <ListBox ScrollViewer.HorizontalScrollBarVisibility="Disabled" x:Name="ReportList"
+  Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="1" d:ItemsSource="{d:SampleData ItemCount=5}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Reason}"/>
+                                        <TextBlock Text="{Binding Status.Name, StringFormat=Статус: {0}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel HorizontalAlignment="Stretch">
+                                    </WrapPanel>
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                        </ListBox>
                     </TabItem>
                 </TabControl>
             </Grid>
