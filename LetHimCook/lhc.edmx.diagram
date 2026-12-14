@@ -41,13 +41,13 @@
         <AssociationConnector Association="LHCModel.FK_Comments_Recipes" />
         <AssociationConnector Association="LHCModel.FK_Comments_Users" />
         <AssociationConnector Association="LHCModel.FK_Reports_Comments" />
-        <EntityTypeShape EntityType="LHCModel.BlogPosts" Width="1.5" PointX="15.625" PointY="9.375" />
+        <EntityTypeShape EntityType="LHCModel.BlogPosts" Width="1.5" PointX="15.5" PointY="12.5" />
+        <EntityTypeShape EntityType="LHCModel.Collections" Width="1.5" PointX="5.25" PointY="14.875" />
         <AssociationConnector Association="LHCModel.FK_BlogPosts_Recipes" />
         <AssociationConnector Association="LHCModel.FK_BlogPosts_Users" />
         <AssociationConnector Association="LHCModel.FK_Comments_BlogPosts" />
         <AssociationConnector Association="LHCModel.FK_RecipeTags_BlogPosts" />
         <AssociationConnector Association="LHCModel.FK_Reports_BlogPosts" />
-        <EntityTypeShape EntityType="LHCModel.Collections" Width="1.5" PointX="5.25" PointY="15" />
         <AssociationConnector Association="LHCModel.FK_CollectionRecipe_Collections" />
         <AssociationConnector Association="LHCModel.FK_CollectionRecipe_Collections1" />
         <AssociationConnector Association="LHCModel.FK_Collections_Users" />

@@ -1,0 +1,94 @@
+﻿<Page x:Class="LetHimCook.Pages.CreateCollectionPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:LetHimCook.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="CreateCollectionPage"
+      Background="{DynamicResource WindowBackgroundBrush}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="9*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="1" Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="6*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0"
+                       Text="Создать новую коллекцию"
+                       FontSize="28"
+                       HorizontalAlignment="Center"/>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="10">
+                    <TextBlock Text="Название коллекции" Margin="0,0,0,5"/>
+
+                    <TextBox x:Name="TitleTB"
+                             Height="30"
+                             MaxLength="250"
+                             Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Описание коллекции" Margin="0,0,0,5"/>
+
+                    <TextBox x:Name="ContextTB"
+                             Height="130"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="10">
+                    <TextBlock Text="Выберите рецепты для коллекции"
+                               Margin="0,0,0,5"/>
+
+                    <ListBox x:Name="RecipeList"
+         SelectionMode="Multiple"
+         ScrollViewer.VerticalScrollBarVisibility="Auto"
+         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+         ScrollViewer.CanContentScroll="True"
+         MaxHeight="350">
+
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Margin="3">
+                                    <Image Source="{Binding IsPicEnabled}"
+                       Width="60"
+                       Height="50"
+                       Stretch="UniformToFill"
+                       Margin="0,0,10,0"/>
+
+                                    <TextBlock Text="{Binding Title}"
+                           VerticalAlignment="Center"
+                           TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+
+                    </ListBox>
+                </StackPanel>
+            </Grid>
+
+            <Button Grid.Row="2"
+                    x:Name="SaveCollectionBTN"
+                    Content="Создать коллекцию"
+                    Width="180"
+                    Height="40"
+                    HorizontalAlignment="Right"
+                    Margin="0,0,15,0"
+                    Click="SaveCollectionBTN_Click"/>
+        </Grid>
+    </Grid>
+</Page>

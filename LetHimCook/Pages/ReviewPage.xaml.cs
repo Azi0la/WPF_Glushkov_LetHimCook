@@ -47,31 +47,49 @@ namespace LetHimCook.Pages
 
         private void SaveBTN_Click(object sender, RoutedEventArgs e)
         {
-            if(string.IsNullOrEmpty(ReviewTB.Text) || RateCB.SelectedItem == null)
+            if (string.IsNullOrWhiteSpace(ReviewTB.Text) || RateCB.SelectedItem == null)
             {
                 MessageBox.Show("Не все значения заполнены!");
+                return;
             }
-            else
-            {
-                Comments comment = new Comments
-                {
-                    UserID = Core.user.ID,
-                    RecipeID = rec.ID,
-                    PostID = post.ID,
-                    CollectionID = col.ID,
-                    Text = ReviewTB.Text,
-                    Rating = (int)RateCB.SelectedItem,
-                    CreatedAt = DateTime.Now,
-                    IsDeleted = false
-                };
-                Core.Context.Comments.Add(comment);
-                Core.Context.SaveChanges();
-                MessageBox.Show("Комментарий опубликован!");
-                if(rec != null) NavigationService.Navigate(new RecipePage(rec));
-                if (post != null) NavigationService.Navigate(new PostPage(post));
-                if (col != null) NavigationService.Navigate(new CollectionPage(col));
 
+            if (Core.user == null)
+            {
+                MessageBox.Show("Необходимо авторизоваться!");
+                return;
             }
+
+            if (rec == null && post == null && col == null)
+            {
+                MessageBox.Show("Не удалось определить объект для отзыва!");
+                return;
+            }
+
+            Comments comment = new Comments
+            {
+                UserID = Core.user.ID,
+
+                RecipeID = rec?.ID,
+                PostID = post?.ID,
+                CollectionID = col?.ID,
+
+                Text = ReviewTB.Text,
+                Rating = (int)RateCB.SelectedItem,
+                CreatedAt = DateTime.Now,
+                IsDeleted = false
+            };
+
+            Core.Context.Comments.Add(comment);
+            Core.Context.SaveChanges();
+
+            MessageBox.Show("Комментарий опубликован!");
+
+            if (rec != null)
+                NavigationService.Navigate(new RecipePage(rec));
+            else if (post != null)
+                NavigationService.Navigate(new PostPage(post));
+            else if (col != null)
+                NavigationService.Navigate(new CollectionPage(col));
         }
     }
 }

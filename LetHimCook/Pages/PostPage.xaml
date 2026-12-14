@@ -10,6 +10,151 @@
       Background="{DynamicResource WindowBackgroundBrush}">
 
     <Grid>
-        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="6.5*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="1.25*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Верхняя часть страницы -->
+            <Grid Grid.Row="0" Margin="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="1.5*"/>
+                    <ColumnDefinition Width="1.5*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Информация о посте -->
+                <StackPanel Grid.Column="1"
+                            Orientation="Vertical">
+
+                    <TextBlock Text="{Binding Title}"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               TextWrapping="Wrap"/>
+
+                    <TextBlock Text="{Binding Users.Name, StringFormat=Автор: {0}}"
+                               FontSize="16"
+                               Margin="0,5,0,0"/>
+
+                    <TextBlock Text="{Binding Context, StringFormat=Текст поста: {0}}"
+                               FontSize="14"
+                               TextWrapping="Wrap"
+                               Margin="0,5,0,0"/>
+
+                    <TextBlock x:Name="ViewsTB"
+                               FontSize="14"
+                               Margin="0,5,0,0"/>
+
+                    <TextBlock x:Name="CountTB"
+                               FontSize="15"
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <!-- Кнопки -->
+                <StackPanel Grid.Column="2"
+                            HorizontalAlignment="Center">
+
+                    <Button x:Name="RecipeBTN"
+                            Content="Перейти к рецепту"
+                            Click="RecipeBTN_Click"
+                            Visibility="Collapsed"/>
+
+                    <Button x:Name="ReviewBTN"
+                            Content="Написать отзыв"
+                            Click="ReviewBTN_Click"/>
+
+                    <Button x:Name="BackBTN"
+                            Content="Назад"
+                            Click="BackBTN_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Нижняя часть страницы -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="3*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Жалобы -->
+                <StackPanel Grid.Column="0"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Bottom">
+
+                    <Button x:Name="PostComplBTN"
+                            Content="Жалоба на пост"
+                            Click="PostComplBTN_Click"
+                            Visibility="Visible"/>
+
+                    <Button x:Name="AuthComplBTN"
+                            Content="Жалоба на автора"
+                            Click="AuthComplBTN_Click"
+                            Visibility="Visible"/>
+                </StackPanel>
+
+                <!-- Отзывы -->
+                <StackPanel Grid.Column="1">
+
+                    <Label Content="Отзывы"
+                           HorizontalAlignment="Center"
+                           FontSize="20"/>
+
+                    <ListBox x:Name="ReviewList"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             d:ItemsSource="{d:SampleData ItemCount=5}">
+
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+
+                                <StackPanel Orientation="Horizontal"
+                                            Margin="0,0,0,20">
+
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Users.Name}"/>
+
+                                        <TextBlock Text="{Binding Text}"
+                                                   TextWrapping="Wrap"/>
+
+                                        <TextBlock Text="{Binding Rating, StringFormat=Оценка: {0}}"
+                                                   FontSize="12"
+                                                   Foreground="Gray"/>
+
+                                        <TextBlock Text="{Binding CreatedAt, StringFormat=Дата: {0:dd.MM.yyyy}}"
+                                                   FontSize="12"
+                                                   Foreground="Gray"/>
+                                    </StackPanel>
+
+                                    <!-- Жалоба на комментарий -->
+                                    <Button Width="25"
+                                            Height="25"
+                                            Background="Transparent"
+                                            Margin="10,0,0,0"
+                                            Click="CommentComplBTN_Click">
+
+                                        <Image Source="/res/RepFlag.png"/>
+                                    </Button>
+
+                                </StackPanel>
+
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel HorizontalAlignment="Stretch"
+                                           Orientation="Vertical"/>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+
+                    </ListBox>
+                </StackPanel>
+            </Grid>
+        </Grid>
     </Grid>
 </Page>

@@ -18,5 +18,25 @@ namespace LetHimCook
                 else return ($"{gg}\\RecipesImages\\{MainImage}");
             }
         }
+
+        public double AverageRating
+        {
+            get
+            {
+                var ratings = Core.Context.Comments
+                    .Where(c => c.RecipeID == ID && c.IsDeleted == false)
+                    .Select(c => (double?)c.Rating)
+                    .ToList();
+
+                if (ratings.Count == 0)
+                    return 0;
+
+                return Math.Round(
+                    ratings.Where(r => r.HasValue)
+                           .Average(r => r.Value),
+                    1
+                );
+            }
+        }
     }
 }

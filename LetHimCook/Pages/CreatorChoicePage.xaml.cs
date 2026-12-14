@@ -32,12 +32,12 @@ namespace LetHimCook.Pages
 
         private void PostBTN_Click(object sender, RoutedEventArgs e)
         {
-
+            NavigationService.Navigate(new CreatePostPage());
         }
 
         private void CollectionBTN_Click(object sender, RoutedEventArgs e)
         {
-
+            NavigationService.Navigate(new CreateCollectionPage());
         }
     }
 }

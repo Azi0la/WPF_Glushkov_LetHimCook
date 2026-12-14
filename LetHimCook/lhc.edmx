@@ -13,6 +13,7 @@
           <Property Name="AuthorID" Type="int" Nullable="false" />
           <Property Name="Title" Type="nvarchar" MaxLength="250" />
           <Property Name="Context" Type="nvarchar" MaxLength="250" />
+          <Property Name="Rating" Type="float" />
           <Property Name="RecipeID" Type="int" />
           <Property Name="IsPublished" Type="bit" />
           <Property Name="ViewsCount" Type="int" />
@@ -35,6 +36,7 @@
           <Property Name="AuthorID" Type="int" Nullable="false" />
           <Property Name="Title" Type="nvarchar" MaxLength="250" />
           <Property Name="Context" Type="nvarchar" MaxLength="250" />
+          <Property Name="Rating" Type="float" />
           <Property Name="IsPublished" Type="bit" />
           <Property Name="ViewsCount" Type="int" />
           <Property Name="CreatedAt" Type="datetime" />
@@ -719,7 +721,7 @@
           <NavigationProperty Name="Recipes" Relationship="Self.FK_CollectionRecipe_Recipes" FromRole="CollectionRecipe" ToRole="Recipes" />
           <NavigationProperty Name="Collections" Relationship="LHCModel.FK_CollectionRecipe_Collections" FromRole="CollectionRecipe" ToRole="Collections" />
           <NavigationProperty Name="Collections1" Relationship="LHCModel.FK_CollectionRecipe_Collections1" FromRole="CollectionRecipe" ToRole="Collections" />
-        </EntityType>
+          </EntityType>
         <EntityType Name="Difficulties">
           <Key>
             <PropertyRef Name="ID" />
@@ -1082,6 +1084,7 @@
             <End Role="Reports" EntitySet="Reports" />
           </AssociationSet>
           <EntitySet Name="BlogPosts" EntityType="LHCModel.BlogPosts" />
+          <EntitySet Name="Collections" EntityType="LHCModel.Collections" />
           <AssociationSet Name="FK_BlogPosts_Recipes" Association="LHCModel.FK_BlogPosts_Recipes">
             <End Role="Recipes" EntitySet="Recipes" />
             <End Role="BlogPosts" EntitySet="BlogPosts" />
@@ -1102,7 +1105,6 @@
             <End Role="BlogPosts" EntitySet="BlogPosts" />
             <End Role="Reports" EntitySet="Reports" />
           </AssociationSet>
-          <EntitySet Name="Collections" EntityType="LHCModel.Collections" />
           <AssociationSet Name="FK_CollectionRecipe_Collections" Association="LHCModel.FK_CollectionRecipe_Collections">
             <End Role="Collections" EntitySet="Collections" />
             <End Role="CollectionRecipe" EntitySet="CollectionRecipe" />
@@ -1127,7 +1129,7 @@
             <End Role="Collections" EntitySet="Collections" />
             <End Role="Reports" EntitySet="Reports" />
           </AssociationSet>
-        </EntityContainer>
+          </EntityContainer>
         <EntityType Name="sysdiagrams">
           <Key>
             <PropertyRef Name="diagram_id" />
@@ -1309,6 +1311,7 @@
           <Property Name="AuthorID" Type="Int32" Nullable="false" />
           <Property Name="Title" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="Context" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Rating" Type="Double" />
           <Property Name="RecipeID" Type="Int32" />
           <Property Name="IsPublished" Type="Boolean" />
           <Property Name="ViewsCount" Type="Int32" />
@@ -1319,6 +1322,26 @@
           <NavigationProperty Name="Comments" Relationship="LHCModel.FK_Comments_BlogPosts" FromRole="BlogPosts" ToRole="Comments" />
           <NavigationProperty Name="RecipeTags" Relationship="LHCModel.FK_RecipeTags_BlogPosts" FromRole="BlogPosts" ToRole="RecipeTags" />
           <NavigationProperty Name="Reports" Relationship="LHCModel.FK_Reports_BlogPosts" FromRole="BlogPosts" ToRole="Reports" />
+        </EntityType>
+        <EntityType Name="Collections">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AuthorID" Type="Int32" Nullable="false" />
+          <Property Name="Title" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Context" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Rating" Type="Double" />
+          <Property Name="IsPublished" Type="Boolean" />
+          <Property Name="ViewsCount" Type="Int32" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="CollectionRecipe" Relationship="LHCModel.FK_CollectionRecipe_Collections" FromRole="Collections" ToRole="CollectionRecipe" />
+          <NavigationProperty Name="CollectionRecipe1" Relationship="LHCModel.FK_CollectionRecipe_Collections1" FromRole="Collections" ToRole="CollectionRecipe" />
+          <NavigationProperty Name="Users" Relationship="LHCModel.FK_Collections_Users" FromRole="Collections" ToRole="Users" />
+          <NavigationProperty Name="Comments" Relationship="LHCModel.FK_Comments_Collections" FromRole="Collections" ToRole="Comments" />
+          <NavigationProperty Name="RecipeTags" Relationship="LHCModel.FK_RecipeTags_Collections" FromRole="Collections" ToRole="RecipeTags" />
+          <NavigationProperty Name="Reports" Relationship="LHCModel.FK_Reports_Collections" FromRole="Collections" ToRole="Reports" />
         </EntityType>
         <Association Name="FK_BlogPosts_Recipes">
           <End Type="LHCModel.Recipes" Role="Recipes" Multiplicity="0..1" />
@@ -1380,25 +1403,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityType Name="Collections">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="AuthorID" Type="Int32" Nullable="false" />
-          <Property Name="Title" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="Context" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="IsPublished" Type="Boolean" />
-          <Property Name="ViewsCount" Type="Int32" />
-          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
-          <Property Name="UpdatedAt" Type="DateTime" Precision="3" />
-          <NavigationProperty Name="CollectionRecipe" Relationship="LHCModel.FK_CollectionRecipe_Collections" FromRole="Collections" ToRole="CollectionRecipe" />
-          <NavigationProperty Name="CollectionRecipe1" Relationship="LHCModel.FK_CollectionRecipe_Collections1" FromRole="Collections" ToRole="CollectionRecipe" />
-          <NavigationProperty Name="Users" Relationship="LHCModel.FK_Collections_Users" FromRole="Collections" ToRole="Users" />
-          <NavigationProperty Name="Comments" Relationship="LHCModel.FK_Comments_Collections" FromRole="Collections" ToRole="Comments" />
-          <NavigationProperty Name="RecipeTags" Relationship="LHCModel.FK_RecipeTags_Collections" FromRole="Collections" ToRole="RecipeTags" />
-          <NavigationProperty Name="Reports" Relationship="LHCModel.FK_Reports_Collections" FromRole="Collections" ToRole="Reports" />
-        </EntityType>
         <Association Name="FK_CollectionRecipe_Collections">
           <End Type="LHCModel.Collections" Role="Collections" Multiplicity="1" />
           <End Type="LHCModel.CollectionRecipe" Role="CollectionRecipe" Multiplicity="*" />
@@ -1471,7 +1475,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-      </Schema>
+        </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
     <edmx:Mappings>
@@ -1658,6 +1662,7 @@
                 <ScalarProperty Name="ViewsCount" ColumnName="ViewsCount" />
                 <ScalarProperty Name="IsPublished" ColumnName="IsPublished" />
                 <ScalarProperty Name="RecipeID" ColumnName="RecipeID" />
+                <ScalarProperty Name="Rating" ColumnName="Rating" />
                 <ScalarProperty Name="Context" ColumnName="Context" />
                 <ScalarProperty Name="Title" ColumnName="Title" />
                 <ScalarProperty Name="AuthorID" ColumnName="AuthorID" />
@@ -1672,6 +1677,7 @@
                 <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
                 <ScalarProperty Name="ViewsCount" ColumnName="ViewsCount" />
                 <ScalarProperty Name="IsPublished" ColumnName="IsPublished" />
+                <ScalarProperty Name="Rating" ColumnName="Rating" />
                 <ScalarProperty Name="Context" ColumnName="Context" />
                 <ScalarProperty Name="Title" ColumnName="Title" />
                 <ScalarProperty Name="AuthorID" ColumnName="AuthorID" />

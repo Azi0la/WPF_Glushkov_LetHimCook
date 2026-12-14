@@ -54,7 +54,7 @@
                                 <Image Source="{Binding IsPicEnabled}" Width="150" Height="100"/>
                                 <TextBlock Text="{Binding Title}"/>
                                 <TextBlock Text="{Binding Users.Name, StringFormat=Автор: {0}}"/>
-                                <TextBlock Text="{Binding Rating, StringFormat=Рейтинг: {0}}"/>
+                                <TextBlock Text="{Binding AverageRating, StringFormat=Рейтинг: {0}}"/>
                                 <TextBlock Text="{Binding ViewsCount, StringFormat=Просмотры: {0}}"/>
                             </StackPanel>
                         </DataTemplate>
@@ -75,7 +75,7 @@ MouseDoubleClick="PostList_MouseDoubleClick"  Grid.Row="1" Grid.Column="1" Grid.
                             <StackPanel>
                                 <TextBlock Text="{Binding Title}"/>
                                 <TextBlock Text="{Binding Users.Name, StringFormat=Автор: {0}}"/>
-                                <TextBlock Text="{Binding Rating, StringFormat=Рейтинг: {0}}"/>
+                                <TextBlock Text="{Binding AverageRating, StringFormat=Рейтинг: {0}}"/>
                                 <TextBlock Text="{Binding ViewsCount, StringFormat=Просмотры: {0}}"/>
                             </StackPanel>
                         </DataTemplate>
@@ -96,7 +96,7 @@ MouseDoubleClick="CollectionList_MouseDoubleClick"  Grid.Row="1" Grid.Column="1"
                             <StackPanel>
                                 <TextBlock Text="{Binding Title}"/>
                                 <TextBlock Text="{Binding Users.Name, StringFormat=Автор: {0}}"/>
-                                <TextBlock Text="{Binding Rating, StringFormat=Рейтинг: {0}}"/>
+                                <TextBlock Text="{Binding AverageRating, StringFormat=Рейтинг: {0}}"/>
                                 <TextBlock Text="{Binding ViewsCount, StringFormat=Просмотры: {0}}"/>
                             </StackPanel>
                         </DataTemplate>

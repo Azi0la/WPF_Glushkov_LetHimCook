@@ -27,6 +27,7 @@ namespace LetHimCook
         public int AuthorID { get; set; }
         public string Title { get; set; }
         public string Context { get; set; }
+        public Nullable<double> Rating { get; set; }
         public Nullable<bool> IsPublished { get; set; }
         public Nullable<int> ViewsCount { get; set; }
         public Nullable<System.DateTime> CreatedAt { get; set; }

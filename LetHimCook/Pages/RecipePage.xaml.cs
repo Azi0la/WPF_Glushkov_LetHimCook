@@ -90,23 +90,23 @@ namespace LetHimCook.Pages
 
         private void RecipeComplBTN_Click(object sender, RoutedEventArgs e)
         {
-
+            NavigationService.Navigate(new ReportPage(recipe));
         }
 
         private void AuthComplBTN_Click(object sender, RoutedEventArgs e)
         {
-
+            NavigationService.Navigate(new ReportPage(null, null, null, null, recipe.Users));
         }
 
         private void CommentComplBTN_Click(object sender, RoutedEventArgs e)
         {
-
+            NavigationService.Navigate(new ReportPage(null, null, null, ReviewList.SelectedItem as Comments));
         }
 
         private void RecipeDelBTN_Click(object sender, RoutedEventArgs e)
         {
             Users author = users.FirstOrDefault(p => p.ID == recipe.AuthorID);
-            Judgment.Delete(recipe, author);
+            Judgment.DeleteRec(recipe, author);
             if(NavigationService.CanGoBack) { NavigationService.GoBack(); }
         }
 

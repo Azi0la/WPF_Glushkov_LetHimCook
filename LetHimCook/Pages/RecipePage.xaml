@@ -14,7 +14,7 @@
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="6.5*"/>
         </Grid.ColumnDefinitions>
-        
+
         <Grid Grid.Column="1">
             <Grid.RowDefinitions>
                 <RowDefinition Height="*"/>
@@ -41,12 +41,12 @@
                         <TextBlock x:Name="CountTB" FontSize="15" Margin="5,0,0,0"/>
                     </StackPanel>
                 </StackPanel>
-                    <StackPanel Grid.Column="2" HorizontalAlignment="Center">
-                        <Button x:Name="ReadBTN" Content="Читать"  Click="ReadBTN_Click" />
-                        <Button x:Name="FavoriteBTN" Click="FavoriteBTN_Click" Content="В Избранное"/>
-                        <Button x:Name="ReviewBTN" Content="Написать Отзыв" Click="ReviewBTN_Click"/>
-                        <Button x:Name="BackBTN" Content="Назад" Click="BackBTN_Click" />
-                    </StackPanel>
+                <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                    <Button x:Name="ReadBTN" Content="Читать"  Click="ReadBTN_Click" />
+                    <Button x:Name="FavoriteBTN" Click="FavoriteBTN_Click" Content="В Избранное"/>
+                    <Button x:Name="ReviewBTN" Content="Написать Отзыв" Click="ReviewBTN_Click"/>
+                    <Button x:Name="BackBTN" Content="Назад" Click="BackBTN_Click" />
+                </StackPanel>
 
 
             </Grid>
@@ -75,7 +75,7 @@
                                         <TextBlock Text="{Binding Users.Name}"/>
                                         <TextBlock Text="{Binding Text}" TextWrapping="Wrap"/>
                                     </StackPanel>
-                                         <Button x:Name="CommentComplBTN" Width="25" Height="25" Background="Transparent" Click="CommentComplBTN_Click" >
+                                    <Button x:Name="CommentComplBTN" Width="25" Height="25" Background="Transparent" Click="CommentComplBTN_Click" >
                                         <Image x:Name="RepImage" Source="/res/RepFlag.png"/>
                                     </Button>
                                 </StackPanel>
@@ -90,35 +90,7 @@
                     </ListBox>
                 </StackPanel>
             </Grid>
-            
+
         </Grid>
-
-        <!--<Grid Grid.Column="2">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="8*"/>
-            </Grid.RowDefinitions>
-
-            <Label Content="Отзывы" HorizontalAlignment="Center" FontSize="20" Grid.Row="0"></Label>
-            <ListBox x:Name="ReviewList" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Grid.Row="1" d:ItemsSource="{d:SampleData ItemCount=5}">
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <StackPanel>
-                            <TextBlock Text="{Binding Users.Name}"/>
-                            <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Margin="0,0,0,25"/>
-                            <Button x:Name="CommentComplBTN" Width="25" Height="25" Background="Transparent" Click="CommentComplBTN_Click" >
-                                <Image x:Name="RepImage" Source="/res/RepFlag.png"/>
-                            </Button>
-                        </StackPanel>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-                <ListBox.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <WrapPanel HorizontalAlignment="Stretch" Orientation="Vertical">
-                        </WrapPanel>
-                    </ItemsPanelTemplate>
-                </ListBox.ItemsPanel>
-            </ListBox>
-        </Grid>-->
     </Grid>
 </Page>
