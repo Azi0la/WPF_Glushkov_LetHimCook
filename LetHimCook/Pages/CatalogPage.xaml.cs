@@ -20,9 +20,9 @@ namespace LetHimCook.Pages
     /// </summary>
     public partial class MainPage : Page
     {
-        private List<Recipes> recipes = Core.Context.Recipes.ToList();
-        private List<BlogPosts> posts = Core.Context.BlogPosts.ToList();
-        private List<Collections> collections = Core.Context.Collections.ToList();
+        private List<Recipes> recipes = Core.Context.Recipes.Where(r => r.IsDeleted != true).ToList();
+        private List<BlogPosts> posts = Core.Context.BlogPosts.Where(r => r.IsDeleted != true).ToList();
+        private List<Collections> collections = Core.Context.Collections.Where(r => r.IsDeleted != true).ToList();
         private List<RecipeTags> rt = Core.Context.RecipeTags.ToList();
         private List<Tags> t = Core.Context.Tags.ToList();
 
@@ -46,7 +46,7 @@ namespace LetHimCook.Pages
 
         private void Search()
         {
-            var FilterRecipes = Core.Context.Recipes.ToList();
+            var FilterRecipes = Core.Context.Recipes.Where(r => r.IsDeleted != true).ToList();
 
             if (SearchBar == null && FilterBox == null && TagList == null) return;
 

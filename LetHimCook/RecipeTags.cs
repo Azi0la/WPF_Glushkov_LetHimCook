@@ -21,10 +21,10 @@ namespace LetHimCook
         public Nullable<int> BlogID { get; set; }
         public Nullable<int> TypeID { get; set; }
     
-        public virtual Recipes Recipes { get; set; }
         public virtual Tags Tags { get; set; }
         public virtual Types Types { get; set; }
         public virtual BlogPosts BlogPosts { get; set; }
         public virtual Collections Collections { get; set; }
+        public virtual Recipes Recipes { get; set; }
     }
 }

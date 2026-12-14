@@ -31,6 +31,7 @@ namespace LetHimCook
         public Nullable<int> ViewsCount { get; set; }
         public Nullable<System.DateTime> CreatedAt { get; set; }
         public Nullable<System.DateTime> UpdatedAt { get; set; }
+        public Nullable<bool> IsDeleted { get; set; }
     
         public virtual Recipes Recipes { get; set; }
         public virtual Users Users { get; set; }

@@ -54,7 +54,7 @@
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <StackPanel Orientation="Horizontal">
-                                <Image Source="{Binding MainImage}" 
+                                <Image Source="{Binding IsPicEnabled}" 
                                Height="75"
                                Width="100"
                                Stretch="UniformToFill"
@@ -136,7 +136,7 @@ SelectionChanged="CollectionList_SelectionChanged"  Grid.Row="1" Grid.Column="1"
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <Image Source="{Binding MainImage}" 
+                                        <Image Source="{Binding IsPicEnabled}" 
                Height="75"
                Width="100"
                Stretch="UniformToFill"
@@ -174,20 +174,44 @@ SelectionChanged="CollectionList_SelectionChanged"  Grid.Row="1" Grid.Column="1"
                         </ListBox>
                     </TabItem>
                     <TabItem Header="Ваши репорты">
-                        <ListBox ScrollViewer.HorizontalScrollBarVisibility="Disabled" x:Name="ReportList"
-  Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="1" d:ItemsSource="{d:SampleData ItemCount=5}">
+                        <ListBox x:Name="ReportList"
+             ScrollViewer.HorizontalScrollBarVisibility="Disabled" d:ItemsSource="{d:SampleData ItemCount=5}">
+
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
-                                    <StackPanel>
-                                        <TextBlock Text="{Binding Reason}"/>
-                                        <TextBlock Text="{Binding Status.Name, StringFormat=Статус: {0}}"/>
-                                    </StackPanel>
+                                    <Border BorderBrush="Gray"
+                        BorderThickness="0,0,0,1"
+                        Padding="10"
+                        Margin="0,0,0,5">
+
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Target}"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   TextWrapping="Wrap"/>
+
+                                            <TextBlock Text="{Binding Reason}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,5,0,0"/>
+
+                                            <TextBlock Text="{Binding Status}"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Margin="0,5,0,0"/>
+
+                                            <TextBlock Text="{Binding CreatedAt}"
+                                   FontSize="12"
+                                   Foreground="Gray"
+                                   Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                    </Border>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
+
                             <ListBox.ItemsPanel>
                                 <ItemsPanelTemplate>
-                                    <WrapPanel HorizontalAlignment="Stretch">
-                                    </WrapPanel>
+                                    <WrapPanel HorizontalAlignment="Stretch"
+                           Orientation="Vertical"/>
                                 </ItemsPanelTemplate>
                             </ListBox.ItemsPanel>
                         </ListBox>

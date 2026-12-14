@@ -25,12 +25,12 @@ namespace LetHimCook
         public int StatusID { get; set; }
         public System.DateTime CreatedAt { get; set; }
     
-        public virtual Recipes Recipes { get; set; }
         public virtual Status Status { get; set; }
         public virtual Users Users { get; set; }
         public virtual Users Users1 { get; set; }
         public virtual Comments Comments { get; set; }
         public virtual BlogPosts BlogPosts { get; set; }
         public virtual Collections Collections { get; set; }
+        public virtual Recipes Recipes { get; set; }
     }
 }

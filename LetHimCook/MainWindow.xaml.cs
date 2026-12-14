@@ -100,7 +100,8 @@ namespace LetHimCook
                                 else MainFrame.Navigate(new Pages.UserPage(Core.user));
                                 break;
                             case "4":
-                                MainFrame.Navigate(new Pages.ModerationPage());
+                                if(Core.user.RoleID == 2) MainFrame.Navigate(new Pages.ModerationPage());
+                                if (Core.user.RoleID == 3) MainFrame.Navigate(new Pages.AdminPage());
                                 break;
                         }
 

@@ -1,0 +1,75 @@
+﻿<Page x:Class="LetHimCook.Pages.AdminReportReviewPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:LetHimCook.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="AdminReportReviewPage"
+      Background="{DynamicResource WindowBackgroundBrush}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="6.5*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="1">
+            <StackPanel Width="550"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+
+                <TextBlock Text="Рассмотрение жалобы"
+                           FontSize="28"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,25"/>
+
+                <TextBlock Text="Объект жалобы:"
+                           FontSize="16"/>
+
+                <TextBox x:Name="TargetTB"
+                         IsReadOnly="True"
+                         TextWrapping="Wrap"
+                         MinHeight="35"
+                         Margin="0,5,0,15"/>
+
+                <TextBlock Text="Автор жалобы:"
+                           FontSize="16"/>
+
+                <TextBox x:Name="ReporterTB"
+                         IsReadOnly="True"
+                         Margin="0,5,0,15"/>
+
+                <TextBlock Text="Причина жалобы:"
+                           FontSize="16"/>
+
+                <TextBox x:Name="ReasonTB"
+                         IsReadOnly="True"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         Height="75"
+                         Margin="0,5,0,15"/>
+
+                <TextBlock x:Name="DateTB"
+                           Margin="0,0,0,20"
+                           Foreground="Gray"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Content="Одобрить жалобу"
+        Height="40"
+        Click="ApproveBTN_Click"/>
+
+                    <Button Content="Отклонить жалобу"
+        Height="40"
+        Click="RejectBTN_Click"/>
+
+                    <Button Content="Назад"
+        Height="40"
+        Click="BackBTN_Click"/>
+                </StackPanel>
+                
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

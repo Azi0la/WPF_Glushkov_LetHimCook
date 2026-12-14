@@ -75,8 +75,9 @@ namespace LetHimCook.Pages
                 .ToList();
 
             List<Recipes> recipes = Core.Context.Recipes
-                .Where(r => recipeIDs.Contains(r.ID))
-                .ToList();
+    .Where(r => recipeIDs.Contains(r.ID) &&
+                r.IsDeleted != true)
+    .ToList();
 
             RecipesList.ItemsSource = null;
             RecipesList.ItemsSource = recipes;

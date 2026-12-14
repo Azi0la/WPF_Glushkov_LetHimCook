@@ -50,8 +50,13 @@ namespace LetHimCook.Pages
             if (users.FirstOrDefault(p => p.Name == login && p.Password == pass) != null) 
             {
                 Core.user = users.FirstOrDefault(p => p.Name == login && p.Password == pass);
+                if(Core.user.IsBanned == true)
+                {
+                    MessageBox.Show("Данный аккаунт был заблокирован");
+                    return;
+                }
                 MessageBox.Show("Вход выполнен!");
-                if (Core.user.RoleID == 2) 
+                if (Core.user.RoleID == 2 || Core.user.RoleID == 3) 
                 {
                     var mainWindow = Window.GetWindow(this) as MainWindow;
                     if (mainWindow != null)
@@ -69,10 +74,24 @@ namespace LetHimCook.Pages
                 }
                 if(Core.user.RoleID == 3)
                 {
-                    NavigationService.Navigate(new ModerationPage());
+                    NavigationService.Navigate(new AdminPage());
+                    var mainWindow = Window.GetWindow(this) as MainWindow;
+                    if (mainWindow != null)
+                    {
+                        mainWindow.HomeButt.Visibility = Visibility.Collapsed;
+                        mainWindow.EditButt.Visibility = Visibility.Collapsed;
+                    }
+                    
+
                 }
                 else
                 {
+                    var mainWindow = Window.GetWindow(this) as MainWindow;
+                    if (mainWindow != null)
+                    {
+                        mainWindow.HomeButt.Visibility = Visibility.Visible;
+                        mainWindow.EditButt.Visibility = Visibility.Visible;
+                    }
                     NavigationService.Navigate(new MainPage());
 
                 }

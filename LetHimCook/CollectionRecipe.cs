@@ -18,8 +18,8 @@ namespace LetHimCook
         public int CollectionID { get; set; }
         public int RecipeID { get; set; }
     
-        public virtual Recipes Recipes { get; set; }
         public virtual Collections Collections { get; set; }
         public virtual Collections Collections1 { get; set; }
+        public virtual Recipes Recipes { get; set; }
     }
 }

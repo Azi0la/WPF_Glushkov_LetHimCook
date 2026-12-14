@@ -31,7 +31,6 @@ namespace LetHimCook
         public DbSet<Follows> Follows { get; set; }
         public DbSet<IngRec> IngRec { get; set; }
         public DbSet<Ingridients> Ingridients { get; set; }
-        public DbSet<Recipes> Recipes { get; set; }
         public DbSet<RecipeTags> RecipeTags { get; set; }
         public DbSet<Reports> Reports { get; set; }
         public DbSet<Roles> Roles { get; set; }
@@ -43,5 +42,6 @@ namespace LetHimCook
         public DbSet<Comments> Comments { get; set; }
         public DbSet<BlogPosts> BlogPosts { get; set; }
         public DbSet<Collections> Collections { get; set; }
+        public DbSet<Recipes> Recipes { get; set; }
     }
 }

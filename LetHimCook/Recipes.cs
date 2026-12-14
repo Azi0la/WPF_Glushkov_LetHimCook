@@ -16,13 +16,13 @@ namespace LetHimCook
     {
         public Recipes()
         {
+            this.BlogPosts = new HashSet<BlogPosts>();
             this.CollectionRecipe = new HashSet<CollectionRecipe>();
+            this.Comments = new HashSet<Comments>();
             this.Favorites = new HashSet<Favorites>();
             this.IngRec = new HashSet<IngRec>();
             this.RecipeTags = new HashSet<RecipeTags>();
             this.Reports = new HashSet<Reports>();
-            this.Comments = new HashSet<Comments>();
-            this.BlogPosts = new HashSet<BlogPosts>();
         }
     
         public int ID { get; set; }
@@ -35,18 +35,19 @@ namespace LetHimCook
         public Nullable<double> Rating { get; set; }
         public int DifficultyID { get; set; }
         public string MainImage { get; set; }
+        public Nullable<bool> IsDeleted { get; set; }
         public Nullable<int> ViewsCount { get; set; }
         public Nullable<System.DateTime> CreatedAt { get; set; }
         public Nullable<System.DateTime> UpdatedAt { get; set; }
     
+        public virtual ICollection<BlogPosts> BlogPosts { get; set; }
         public virtual ICollection<CollectionRecipe> CollectionRecipe { get; set; }
+        public virtual ICollection<Comments> Comments { get; set; }
         public virtual Difficulties Difficulties { get; set; }
         public virtual ICollection<Favorites> Favorites { get; set; }
         public virtual ICollection<IngRec> IngRec { get; set; }
+        public virtual Users Users { get; set; }
         public virtual ICollection<RecipeTags> RecipeTags { get; set; }
         public virtual ICollection<Reports> Reports { get; set; }
-        public virtual Users Users { get; set; }
-        public virtual ICollection<Comments> Comments { get; set; }
-        public virtual ICollection<BlogPosts> BlogPosts { get; set; }
     }
 }

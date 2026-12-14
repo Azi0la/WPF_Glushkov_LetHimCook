@@ -60,7 +60,8 @@ namespace LetHimCook.Pages
                 IsPublished = true,
                 ViewsCount = 0,
                 CreatedAt = DateTime.Now,
-                UpdatedAt = DateTime.Now
+                UpdatedAt = DateTime.Now,
+                IsDeleted = false
             };
 
             Core.Context.Collections.Add(collection);

@@ -83,6 +83,7 @@ namespace LetHimCook.Pages
                 recipe.ViewsCount = 0;
                 recipe.CreatedAt = DateTime.Now;
                 recipe.UpdatedAt = DateTime.Now;
+                recipe.IsDeleted = false;
 
                 Core.Context.Recipes.Add(recipe);
                 Core.Context.SaveChanges();

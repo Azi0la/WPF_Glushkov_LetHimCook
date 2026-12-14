@@ -29,10 +29,10 @@ namespace LetHimCook
         public System.DateTime CreatedAt { get; set; }
         public Nullable<bool> IsDeleted { get; set; }
     
-        public virtual Recipes Recipes { get; set; }
         public virtual Users Users { get; set; }
         public virtual ICollection<Reports> Reports { get; set; }
         public virtual BlogPosts BlogPosts { get; set; }
         public virtual Collections Collections { get; set; }
+        public virtual Recipes Recipes { get; set; }
     }
 }

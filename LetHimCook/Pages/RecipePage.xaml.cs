@@ -23,7 +23,7 @@ namespace LetHimCook.Pages
     {
         private List<RecipeTags> rt = Core.Context.RecipeTags.ToList();
         private List<Tags> tags = Core.Context.Tags.ToList();
-        private List<Comments> comments = Core.Context.Comments.ToList();
+        private List<Comments> comments = Core.Context.Comments.Where(r => r.IsDeleted != true).ToList();
         private List<Users> users = Core.Context.Users.ToList();
         private List<Favorites> favorites = Core.Context.Favorites.ToList();
 
