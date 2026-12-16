@@ -29,7 +29,7 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Информация о коллекции -->
-                <StackPanel Grid.Column="1"
+                <StackPanel Grid.Column="0"
                             Orientation="Vertical">
 
                     <TextBlock Text="{Binding Title}"
@@ -60,7 +60,7 @@
                 </StackPanel>
 
                 <!-- Кнопки -->
-                <StackPanel Grid.Column="2"
+                <StackPanel Grid.Column="1"
                             HorizontalAlignment="Center">
 
                     <Button x:Name="ReviewBTN"
