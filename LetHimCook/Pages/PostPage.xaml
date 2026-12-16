@@ -24,13 +24,13 @@
             <!-- Верхняя часть страницы -->
             <Grid Grid.Row="0" Margin="10">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="1.5*"/>
+          
+                    <ColumnDefinition Width="2.5*"/>
                     <ColumnDefinition Width="1.5*"/>
                 </Grid.ColumnDefinitions>
 
                 <!-- Информация о посте -->
-                <StackPanel Grid.Column="1"
+                <StackPanel Grid.Column="0"
                             Orientation="Vertical">
 
                     <TextBlock Text="{Binding Title}"
@@ -57,7 +57,7 @@
                 </StackPanel>
 
                 <!-- Кнопки -->
-                <StackPanel Grid.Column="2"
+                <StackPanel Grid.Column="1"
                             HorizontalAlignment="Center">
 
                     <Button x:Name="RecipeBTN"
@@ -131,8 +131,8 @@
                                     </StackPanel>
 
                                     <!-- Жалоба на комментарий -->
-                                    <Button Width="25"
-                                            Height="25"
+                                    <Button Width="50"
+                                            Height="50"
                                             Background="Transparent"
                                             Margin="10,0,0,0"
                                             Click="CommentComplBTN_Click">

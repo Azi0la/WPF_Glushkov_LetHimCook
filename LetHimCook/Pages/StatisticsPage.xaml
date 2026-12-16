@@ -1,0 +1,234 @@
+﻿<Page x:Class="LetHimCook.Pages.StatisticsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+      mc:Ignorable="d"
+      Title="StatisticsPage"
+      Background="{DynamicResource WindowBackgroundBrush}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="6.5*"/>
+        </Grid.ColumnDefinitions>
+
+        <ScrollViewer Grid.Column="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+
+            <StackPanel Margin="15">
+
+                <!-- Заголовок -->
+                <StackPanel Margin="45,5,0,20" Orientation="Horizontal">
+
+                    <Button Content="Назад"
+        Width="90"
+        Height="30"
+        HorizontalAlignment="Left"
+        Click="BackBTN_Click"/>
+                    
+                    <TextBlock Text="Статистика приложения"
+                               FontSize="28"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+
+                    
+                </StackPanel>
+
+                <!-- Общая статистика -->
+                <UniformGrid Columns="4" Margin="0,0,0,20">
+
+                    <Border BorderBrush="Gray"
+                            BorderThickness="1"
+                            CornerRadius="7"
+                            Margin="5"
+                            Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="Пользователи"
+                                       FontSize="14"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="UsersCountTB"
+                                       Text="0"
+                                       FontSize="27"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border BorderBrush="Gray"
+                            BorderThickness="1"
+                            CornerRadius="7"
+                            Margin="5"
+                            Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="Рецепты"
+                                       FontSize="14"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="RecipesCountTB"
+                                       Text="0"
+                                       FontSize="27"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border BorderBrush="Gray"
+                            BorderThickness="1"
+                            CornerRadius="7"
+                            Margin="5"
+                            Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="Посты"
+                                       FontSize="14"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="PostsCountTB"
+                                       Text="0"
+                                       FontSize="27"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border BorderBrush="Gray"
+                            BorderThickness="1"
+                            CornerRadius="7"
+                            Margin="5"
+                            Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="Коллекции"
+                                       FontSize="14"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="CollectionsCountTB"
+                                       Text="0"
+                                       FontSize="27"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                </UniformGrid>
+
+                <!-- Диаграмма 1 -->
+                <Border BorderBrush="Gray"
+                        BorderThickness="1"
+                        CornerRadius="7"
+                        Padding="10"
+                        Margin="5">
+
+                    <StackPanel>
+                        <TextBlock Text="Количество просмотров рецептов"
+                                   FontSize="19"
+                                   FontWeight="SemiBold"
+                                   Margin="5,5,5,10"/>
+
+                        <lvc:CartesianChart x:Name="AllRecipesChart"
+                                            Height="330"
+                                            Background="Transparent"
+                                            LegendLocation="None"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Диаграмма 2 -->
+                <Border BorderBrush="Gray"
+                        BorderThickness="1"
+                        CornerRadius="7"
+                        Padding="10"
+                        Margin="5">
+
+                    <StackPanel>
+                        <TextBlock Text="Топ-15 самых рецептов по рейтингу"
+                                   FontSize="19"
+                                   FontWeight="SemiBold"
+                                   Margin="5,5,5,10"/>
+
+                        <lvc:CartesianChart x:Name="TopRecipesChart"
+                                            Height="330"
+                                            Background="Transparent"
+                                            LegendLocation="None"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Диаграммы 3 и 4 -->
+                <Grid Margin="5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Сложность -->
+                    <Border Grid.Column="0"
+                            BorderBrush="Gray"
+                            BorderThickness="1"
+                            CornerRadius="7"
+                            Padding="10"
+                            Margin="3">
+
+                        <StackPanel>
+                            <TextBlock Text="Сложность рецептов"
+                                       FontSize="17"
+                                       FontWeight="SemiBold"
+                                       TextWrapping="Wrap"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,5,0,10"/>
+
+                            <lvc:PieChart x:Name="DifficultyChart"
+                                          Height="300"
+                                          Background="Transparent"
+                                          LegendLocation="Bottom"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Типы контента -->
+                    <Border Grid.Column="1"
+                            BorderBrush="Gray"
+                            BorderThickness="1"
+                            CornerRadius="7"
+                            Padding="10"
+                            Margin="3">
+
+                        <StackPanel>
+                            <TextBlock Text="Соотношение контента"
+                                       FontSize="17"
+                                       FontWeight="SemiBold"
+                                       TextWrapping="Wrap"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,5,0,10"/>
+
+                            <lvc:PieChart x:Name="ContentChart"
+                                          Height="300"
+                                          Background="Transparent"
+                                          LegendLocation="Bottom"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Экспорт -->
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Margin="0,20,0,20">
+
+                    <Button Content="Экспорт в Word"
+                            Width="160"
+                            Height="40"
+                            Margin="5"
+                            Click="ExportWordBTN_Click"/>
+
+                    <Button Content="Экспорт в CSV"
+                            Width="160"
+                            Height="40"
+                            Margin="5"
+                            Click="ExportCSVBTN_Click"/>
+
+                    <Button Content="Обновить"
+                            Width="120"
+                            Height="40"
+                            Margin="5"
+                            Click="RefreshBTN_Click"/>
+                </StackPanel>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

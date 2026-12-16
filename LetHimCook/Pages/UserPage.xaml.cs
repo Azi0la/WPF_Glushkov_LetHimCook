@@ -283,7 +283,10 @@ namespace LetHimCook.Pages
             if (mainWindow != null)
             {
                 mainWindow.ModButt.Visibility = Visibility.Collapsed;
+                mainWindow.HomeButt.Visibility = Visibility.Visible;
+                mainWindow.EditButt.Visibility = Visibility.Visible;
             }
+            
 
             NavigationService.Navigate(new MainPage());
         }

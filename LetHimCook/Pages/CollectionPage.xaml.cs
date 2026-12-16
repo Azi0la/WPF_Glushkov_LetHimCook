@@ -121,10 +121,8 @@ namespace LetHimCook.Pages
         // Назад
         private void BackBTN_Click(object sender, RoutedEventArgs e)
         {
-            if (NavigationService.CanGoBack)
-            {
-                NavigationService.GoBack();
-            }
+            NavigationService.Navigate(new MainPage());
+
         }
 
         // Жалоба на коллекцию

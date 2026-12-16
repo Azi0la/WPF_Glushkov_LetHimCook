@@ -108,7 +108,7 @@
 
                 <Button x:Name="TransferBTN"
                         Content="Передать администратору"
-                        Width="180"
+                        Width="200"
                         Margin="5"
                         Click="TransferBTN_Click"/>
 

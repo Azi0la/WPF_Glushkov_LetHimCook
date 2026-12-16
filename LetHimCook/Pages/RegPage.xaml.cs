@@ -93,6 +93,12 @@ namespace LetHimCook.Pages
                 Core.Context.Users.Add(Core.user);
                 Core.Context.SaveChanges();
                 MessageBox.Show("Регистрация завершена!");
+                var mainWindow = Window.GetWindow(this) as MainWindow;
+                if (mainWindow != null)
+                {
+                    mainWindow.HomeButt.Visibility = Visibility.Visible;
+                    mainWindow.EditButt.Visibility = Visibility.Visible;
+                }
                 NavigationService.Navigate(new MainPage());
             }
             else

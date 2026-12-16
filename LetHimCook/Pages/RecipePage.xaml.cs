@@ -25,7 +25,6 @@ namespace LetHimCook.Pages
         private List<Tags> tags = Core.Context.Tags.ToList();
         private List<Comments> comments = Core.Context.Comments.Where(r => r.IsDeleted != true).ToList();
         private List<Users> users = Core.Context.Users.ToList();
-        private List<Favorites> favorites = Core.Context.Favorites.ToList();
 
         Recipes recipe;
         
@@ -48,7 +47,8 @@ namespace LetHimCook.Pages
                     AuthDelBTN.Visibility = Visibility.Visible;
                     RecipeDelBTN.Visibility = Visibility.Visible;
                 }
-                if(favorites.FirstOrDefault(f => f.RecipeID == recipe.ID && f.UserID == Core.user.ID) != null){
+                Favorites fav = Core.Context.Favorites.FirstOrDefault(f => f.RecipeID == recipe.ID && f.UserID == Core.user.ID);
+                if (fav != null){
                     FavoriteBTN.Content = ("Из избранного");
                     FavoriteBTN.Background = Brushes.Purple;
                 }
@@ -80,7 +80,7 @@ namespace LetHimCook.Pages
 
         private void BackBTN_Click(object sender, RoutedEventArgs e)
         {
-            if(NavigationService.CanGoBack) NavigationService.GoBack();
+            NavigationService.Navigate(new MainPage());
         }
 
         private void ReadBTN_Click(object sender, RoutedEventArgs e)
@@ -100,19 +100,43 @@ namespace LetHimCook.Pages
 
         private void CommentComplBTN_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.Navigate(new ReportPage(null, null, null, ReviewList.SelectedItem as Comments));
+            Button button = sender as Button;
+
+            if (button == null)
+                return;
+
+            Comments comment = button.DataContext as Comments;
+
+            if (comment == null)
+            {
+                MessageBox.Show("Не удалось определить комментарий!");
+                return;
+            }
+
+            NavigationService.Navigate(
+                new ReportPage(null, null, null, comment)
+            );
         }
 
         private void RecipeDelBTN_Click(object sender, RoutedEventArgs e)
         {
             Users author = users.FirstOrDefault(p => p.ID == recipe.AuthorID);
             Judgment.DeleteRec(recipe, author);
-            if(NavigationService.CanGoBack) { NavigationService.GoBack(); }
+            NavigationService.Navigate(new MainPage());
         }
 
         private void AuthDelBTN_Click(object sender, RoutedEventArgs e)
         {
-
+            Users author = users.FirstOrDefault(p => p.ID == recipe.AuthorID);
+            if (author.ID == Core.user.ID) 
+            {
+                MessageBox.Show("Увы, забанить себя нельзя");
+            }
+            else
+            {
+                author.IsBanned = true;
+                NavigationService.Navigate(new MainPage());
+            }
         }
 
         private void ExportWordBTN_Click(object sender, RoutedEventArgs e)
@@ -243,21 +267,25 @@ namespace LetHimCook.Pages
 
         private void FavoriteBTN_Click(object sender, RoutedEventArgs e)
         {
-            if(favorites.FirstOrDefault(f => f.RecipeID == recipe.ID && f.UserID == Core.user.ID) == null)
+            Favorites fav = Core.Context.Favorites.FirstOrDefault(f => f.RecipeID == recipe.ID && f.UserID == Core.user.ID);
+
+            if (fav == null)
             {
-                Favorites fav = new Favorites 
+                // Добавляем в избранное.
+                Favorites newFav = new Favorites
                 {
                     RecipeID = recipe.ID,
                     UserID = Core.user.ID
                 };
-                Core.Context.Favorites.Add(fav);
+
+                Core.Context.Favorites.Add(newFav);
                 Core.Context.SaveChanges();
-                FavoriteBTN.Content = ("Из избранного");
+
+                FavoriteBTN.Content = "Из избранного";
                 FavoriteBTN.Background = Brushes.Purple;
             }
             else
             {
-                Favorites fav = favorites.FirstOrDefault(f => f.RecipeID == recipe.ID && f.UserID == Core.user.ID);
                 Core.Context.Favorites.Remove(fav);
                 Core.Context.SaveChanges();
                 FavoriteBTN.Content = ("В избранное");

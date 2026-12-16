@@ -227,5 +227,17 @@ namespace LetHimCook.Pages
             if (user.ID == Core.user.ID)
                 Core.user.RoleID = newRoleID;
         }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            if (Core.user == null || Core.user.RoleID != 3)
+            {
+                MessageBox.Show(
+                    "Доступ разрешён только администраторам!");
+                return;
+            }
+
+            NavigationService.Navigate(new StatisticsPage());
+        }
     }
 }

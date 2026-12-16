@@ -37,15 +37,15 @@
                     <TextBlock Text="{Binding Description, StringFormat=Описание: {0}}" FontSize="14" TextWrapping="Wrap"/>
                     <TextBlock x:Name="TagTB" FontSize="14" TextWrapping="Wrap"/>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="{Binding Rating, StringFormat=Оценка: {0}}" FontSize="14"/>
+                        <TextBlock Text="{Binding AverageRating, StringFormat=Оценка: {0}}" FontSize="14"/>
                         <TextBlock x:Name="CountTB" FontSize="15" Margin="5,0,0,0"/>
                     </StackPanel>
                 </StackPanel>
                 <StackPanel Grid.Column="2" HorizontalAlignment="Center">
-                    <Button x:Name="ReadBTN" Content="Читать"  Click="ReadBTN_Click" />
-                    <Button x:Name="FavoriteBTN" Click="FavoriteBTN_Click" Content="В Избранное"/>
-                    <Button x:Name="ReviewBTN" Content="Написать Отзыв" Click="ReviewBTN_Click"/>
-                    <Button x:Name="BackBTN" Content="Назад" Click="BackBTN_Click" />
+                    <Button x:Name="ReadBTN" Content="Читать"  Click="ReadBTN_Click" Height="30"/>
+                    <Button x:Name="FavoriteBTN" Click="FavoriteBTN_Click" Content="В Избранное" Height="30"/>
+                    <Button x:Name="ReviewBTN" Content="Написать Отзыв" Click="ReviewBTN_Click" Height="30"/>
+                    <Button x:Name="BackBTN" Content="Назад" Click="BackBTN_Click" Height="30" />
                 </StackPanel>
 
 
@@ -73,9 +73,19 @@
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
                                     <StackPanel>
                                         <TextBlock Text="{Binding Users.Name}"/>
-                                        <TextBlock Text="{Binding Text}" TextWrapping="Wrap"/>
+
+                                        <TextBlock Text="{Binding Text}"
+                                                   TextWrapping="Wrap"/>
+
+                                        <TextBlock Text="{Binding Rating, StringFormat=Оценка: {0}}"
+                                                   FontSize="12"
+                                                   Foreground="Gray"/>
+
+                                        <TextBlock Text="{Binding CreatedAt, StringFormat=Дата: {0:dd.MM.yyyy}}"
+                                                   FontSize="12"
+                                                   Foreground="Gray"/>
                                     </StackPanel>
-                                    <Button x:Name="CommentComplBTN" Width="25" Height="25" Background="Transparent" Click="CommentComplBTN_Click" >
+                                    <Button x:Name="CommentComplBTN" Width="50" Height="50" Background="Transparent" Click="CommentComplBTN_Click" >
                                         <Image x:Name="RepImage" Source="/res/RepFlag.png"/>
                                     </Button>
                                 </StackPanel>
